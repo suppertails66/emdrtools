@@ -1,0 +1,449 @@
+
+importbank "boot" "emdr_02.iso" "emdr_02_build.iso" 0x1000 0x1800 0x3000 COPYSRCTO "base/boot_2.bin"
+//importbank "boot" "emdr_02.iso" "base/boot_2.bin" 0x1000 0x1800 0x3000 DSTOFFSET 0
+
+//importbank "game" "emdr_02.iso" "emdr_02_build.iso" 0x41000 0x1F000 0x4000 COPYSRCTO "base/game_82.bin"
+//importbank "game" "emdr_02.iso" "base/game_82.bin" 0x41000 0x1F000 0x4000 DSTOFFSET 0
+
+  makebanklabel "game_staticarea_start"
+importbank "game_main" "emdr_02.iso" "emdr_02_build.iso" 0x41000 0x2000 0x4000 COPYSRCTO "base/game_82_main.bin"
+  makebanklabel "game_farcallarea_start"
+importbank "game_bank69" "emdr_02.iso" "emdr_02_build.iso" 0x43000 0x2000 0x6000 COPYSRCTO "base/game_82_bank69.bin"
+importbank "game_bank6A" "emdr_02.iso" "emdr_02_build.iso" 0x45000 0x2000 0x6000 COPYSRCTO "base/game_82_bank6A.bin"
+importbank "game_bank6B" "emdr_02.iso" "emdr_02_build.iso" 0x47000 0x2000 0x6000 COPYSRCTO "base/game_82_bank6B.bin"
+importbank "game_bank6C" "emdr_02.iso" "emdr_02_build.iso" 0x49000 0x2000 0x6000 COPYSRCTO "base/game_82_bank6C.bin"
+importbank "game_bank6D" "emdr_02.iso" "emdr_02_build.iso" 0x4B000 0x2000 0x6000 COPYSRCTO "base/game_82_bank6D.bin"
+importbank "game_bank6E" "emdr_02.iso" "emdr_02_build.iso" 0x4D000 0x2000 0x6000 COPYSRCTO "base/game_82_bank6E.bin"
+importbank "game_bank6F" "emdr_02.iso" "emdr_02_build.iso" 0x4F000 0x2000 0x6000 COPYSRCTO "base/game_82_bank6F.bin"
+importbank "game_bank70" "emdr_02.iso" "emdr_02_build.iso" 0x51000 0x2000 0x6000 COPYSRCTO "base/game_82_bank70.bin"
+importbank "game_bank71" "emdr_02.iso" "emdr_02_build.iso" 0x53000 0x2000 0x6000 COPYSRCTO "base/game_82_bank71.bin"
+  makebanklabel "game_farcallarea_end"
+  makebanklabel "game_staticarea_end"
+importbank "game_bank72" "emdr_02.iso" "emdr_02_build.iso" 0x55000 0x2000 0x6000 COPYSRCTO "base/game_82_bank72.bin"
+importbank "game_bank73" "emdr_02.iso" "emdr_02_build.iso" 0x57000 0x2000 0x6000 COPYSRCTO "base/game_82_bank73.bin"
+
+addemptybank "game_bank6D_subarea" "out/metabanks/game_bank6D_subarea.bin" 0 0x600 0x9A00
+
+//importbank "mbman" "emdr_02.iso" "emdr_02_build.iso" 0x781000 0xC800 0x4000 COPYSRCTO "base/mbman_F02.bin"
+importbank "mbman_main" "emdr_02.iso" "emdr_02_build.iso" 0x781000 0x2000 0x4000 COPYSRCTO "base/mbman_F02_main.bin"
+  makebanklabel "mbman_farcallarea_start"
+importbank "mbman_bank69" "emdr_02.iso" "emdr_02_build.iso" 0x783000 0x2000 0x6000 COPYSRCTO "base/mbman_F02_bank69.bin"
+importbank "mbman_bank6A" "emdr_02.iso" "emdr_02_build.iso" 0x785000 0x2000 0x6000 COPYSRCTO "base/mbman_F02_bank6A.bin"
+importbank "mbman_bank6B" "emdr_02.iso" "emdr_02_build.iso" 0x787000 0x2000 0x6000 COPYSRCTO "base/mbman_F02_bank6B.bin"
+importbank "mbman_bank6C" "emdr_02.iso" "emdr_02_build.iso" 0x789000 0x2000 0x6000 COPYSRCTO "base/mbman_F02_bank6C.bin"
+importbank "mbman_bank6D" "emdr_02.iso" "emdr_02_build.iso" 0x78B000 0x2000 0x6000 COPYSRCTO "base/mbman_F02_bank6D.bin"
+importbank "mbman_bank6E" "emdr_02.iso" "emdr_02_build.iso" 0x78D000 0x800 0x6000 COPYSRCTO "base/mbman_F02_bank6E.bin"
+  makebanklabel "mbman_farcallarea_end"
+
+importbank "error_main" "emdr_02.iso" "emdr_02_build.iso" 0x7C1000 0x2000 0x4000 COPYSRCTO "base/error_F82_main.bin"
+  makebanklabel "error_farcallarea_start"
+importbank "error_bank69" "emdr_02.iso" "emdr_02_build.iso" 0x7C3000 0x2000 0x6000 COPYSRCTO "base/error_F82_bank69.bin"
+importbank "error_bank6A" "emdr_02.iso" "emdr_02_build.iso" 0x7C5000 0x2000 0x6000 COPYSRCTO "base/error_F82_bank6A.bin"
+importbank "error_bank6B" "emdr_02.iso" "emdr_02_build.iso" 0x7C7000 0x2000 0x6000 COPYSRCTO "base/error_F82_bank6B.bin"
+  makebanklabel "error_farcallarea_end"
+
+importbank "shoot_main" "emdr_02.iso" "emdr_02_build.iso" 0x12C1000 0x2000 0x4000 COPYSRCTO "base/shoot_2582_main.bin"
+importbank "shoot_bank69" "emdr_02.iso" "emdr_02_build.iso" 0x12C3000 0x2000 0x6000 COPYSRCTO "base/shoot_2582_bank69.bin"
+importbank "shoot_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x12ED000 0x2000 0x8000 COPYSRCTO "base/shoot_2582_bank7E.bin"
+
+importbank "slot_main" "emdr_02.iso" "emdr_02_build.iso" 0x1301000 0x4000 0x4000 COPYSRCTO "base/slot_2602_main.bin"
+importbank "slot_bank69" "emdr_02.iso" "emdr_02_build.iso" 0x1303000 0x2000 0x6000 COPYSRCTO "base/slot_2602_bank69.bin"
+importbank "slot_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x132D000 0x2000 0x8000 COPYSRCTO "base/slot_2602_bank7E.bin"
+
+//=============================
+// scenes
+//=============================
+
+//=====
+// "01"
+//=====
+
+// additional loads:
+// - block 0x21 -> bank 0x6A
+// - block 0x2D -> bank 0x6A
+importbank "scene_1002_main" "emdr_02.iso" "emdr_02_build.iso" 0x801000 0x4000 0x4000 COPYSRCTO "base/scene_1002_main.bin"
+importbank "scene_1002_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x82D000 0x2000 0x8000 COPYSRCTO "base/scene_1002_bank7E.bin"
+// importbank "scene_1002_bank69" "emdr_02.iso" "emdr_02_build.iso" 0x803000 0x2000 0x8000 COPYSRCTO "base/scene_1002_bank69.bin"
+addemptybank "scene_1002_extra" "" 0 0x17F0 0xE800
+
+// block 0x21 (0x6D sectors)
+// this and all other "rsrc" blocks are really one contiguous unit, but wla-dx
+// can't handle a bank whose size exceeds the 64kb memory space, so we have to
+// break these up into smaller chunks
+importbank "scene_1002_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0x841000 0x10000 0x0000 COPYSRCTO "base/scene_1002_rsrc1a.bin"
+importbank "scene_1002_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0x851000 0x10000 0x0000 COPYSRCTO "base/scene_1002_rsrc1b.bin"
+importbank "scene_1002_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0x861000 0x10000 0x0000 COPYSRCTO "base/scene_1002_rsrc1c.bin"
+importbank "scene_1002_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0x871000 0x10000 0x0000 COPYSRCTO "base/scene_1002_rsrc1d.bin"
+
+// block 0x2D (0x4B sectors, max size 0x74)
+importbank "scene_1002_rsrc2a" "emdr_02.iso" "emdr_02_build.iso" 0xB41000 0x10000 0x0000 COPYSRCTO "base/scene_1002_rsrc2a.bin"
+importbank "scene_1002_rsrc2b" "emdr_02.iso" "emdr_02_build.iso" 0xB51000 0x10000 0x0000 COPYSRCTO "base/scene_1002_rsrc2b.bin"
+importbank "scene_1002_rsrc2c" "emdr_02.iso" "emdr_02_build.iso" 0xB61000 0x10000 0x0000 COPYSRCTO "base/scene_1002_rsrc2c.bin"
+importbank "scene_1002_rsrc2d" "emdr_02.iso" "emdr_02_build.iso" 0xB71000 0x10000 0x0000 COPYSRCTO "base/scene_1002_rsrc2d.bin"
+
+//=====
+// "FLUSH BACK"
+//=====
+
+// intro, space may be tight.
+// bank 86 seems to be untouched throughout.
+// - block 0x22 -> bank 0x6A
+importbank "scene_1182_main" "emdr_02.iso" "emdr_02_build.iso" 0x8C1000 0x4000 0x4000 COPYSRCTO "base/scene_1182_main.bin"
+importbank "scene_1182_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x8ED000 0x2000 0x8000 COPYSRCTO "base/scene_1182_bank7E.bin"
+addemptybank "scene_1182_extra" "" 0 0x17F0 0xE800
+
+// block 0x22 (0x6A sectors, max size 0x74)
+importbank "scene_1182_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0x881000 0x10000 0x0000 COPYSRCTO "base/scene_1182_rsrc1a.bin"
+importbank "scene_1182_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0x891000 0x10000 0x0000 COPYSRCTO "base/scene_1182_rsrc1b.bin"
+importbank "scene_1182_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0x8A1000 0x10000 0x0000 COPYSRCTO "base/scene_1182_rsrc1c.bin"
+importbank "scene_1182_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0x8B1000 0x10000 0x0000 COPYSRCTO "base/scene_1182_rsrc1d.bin"
+
+//=====
+// "PROLOGUE"
+//=====
+
+// - block 0x26 -> bank 0x6A
+importbank "scene_1282_main" "emdr_02.iso" "emdr_02_build.iso" 0x941000 0x4000 0x4000 COPYSRCTO "base/scene_1282_main.bin"
+importbank "scene_1282_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x96D000 0x2000 0x8000 COPYSRCTO "base/scene_1282_bank7E.bin"
+addemptybank "scene_1282_extra" "" 0 0x17F0 0xE800
+
+// block 0x26 (0x58 sectors, max size 0x74)
+importbank "scene_1282_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0x981000 0x10000 0x0000 COPYSRCTO "base/scene_1282_rsrc1a.bin"
+importbank "scene_1282_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0x991000 0x10000 0x0000 COPYSRCTO "base/scene_1282_rsrc1b.bin"
+importbank "scene_1282_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0x9A1000 0x10000 0x0000 COPYSRCTO "base/scene_1282_rsrc1c.bin"
+importbank "scene_1282_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0x9B1000 0x10000 0x0000 COPYSRCTO "base/scene_1282_rsrc1d.bin"
+
+//=====
+// startup logos
+//=====
+
+importbank "scene_1382_main" "emdr_02.iso" "emdr_02_build.iso" 0x9C1000 0x4000 0x4000 COPYSRCTO "base/scene_1382_main.bin"
+importbank "scene_1382_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x9ED000 0x2000 0x8000 COPYSRCTO "base/scene_1382_bank7E.bin"
+addemptybank "scene_1382_extra" "" 0 0x17F0 0xE800
+
+importbank "scene_1382_rsrc0a" "emdr_02.iso" "emdr_02_build.iso" 0x9C5000 0x10000 0x0000 COPYSRCTO "base/scene_1382_rsrc0a.bin"
+importbank "scene_1382_rsrc0b" "emdr_02.iso" "emdr_02_build.iso" 0x9D5000 0x10000 0x0000 COPYSRCTO "base/scene_1382_rsrc0b.bin"
+importbank "scene_1382_rsrc0c" "emdr_02.iso" "emdr_02_build.iso" 0x9E5000 0x8000 0x0000 COPYSRCTO "base/scene_1382_rsrc0c.bin"
+
+//=====
+// "03"
+//=====
+
+// - block 0x29 -> bank 0x6A
+// - block 0x2B -> bank 0x6A
+importbank "scene_1402_main" "emdr_02.iso" "emdr_02_build.iso" 0xA01000 0x4000 0x4000 COPYSRCTO "base/scene_1402_main.bin"
+importbank "scene_1402_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0xA2D000 0x2000 0x8000 COPYSRCTO "base/scene_1402_bank7E.bin"
+addemptybank "scene_1402_extra" "" 0 0x17F0 0xE800
+
+// block 0x29 (0x70 sectors, max size 0x74)
+importbank "scene_1402_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0xA41000 0x10000 0x0000 COPYSRCTO "base/scene_1402_rsrc1a.bin"
+importbank "scene_1402_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0xA51000 0x10000 0x0000 COPYSRCTO "base/scene_1402_rsrc1b.bin"
+importbank "scene_1402_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0xA61000 0x10000 0x0000 COPYSRCTO "base/scene_1402_rsrc1c.bin"
+importbank "scene_1402_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0xA71000 0x10000 0x0000 COPYSRCTO "base/scene_1402_rsrc1d.bin"
+
+// block 0x2B (0x67 sectors, max size 0x74)
+importbank "scene_1402_rsrc2a" "emdr_02.iso" "emdr_02_build.iso" 0xAC1000 0x10000 0x0000 COPYSRCTO "base/scene_1402_rsrc2a.bin"
+importbank "scene_1402_rsrc2b" "emdr_02.iso" "emdr_02_build.iso" 0xAD1000 0x10000 0x0000 COPYSRCTO "base/scene_1402_rsrc2b.bin"
+importbank "scene_1402_rsrc2c" "emdr_02.iso" "emdr_02_build.iso" 0xAE1000 0x10000 0x0000 COPYSRCTO "base/scene_1402_rsrc2c.bin"
+importbank "scene_1402_rsrc2d" "emdr_02.iso" "emdr_02_build.iso" 0xAF1000 0x10000 0x0000 COPYSRCTO "base/scene_1402_rsrc2d.bin"
+
+//=====
+// "02"
+//=====
+
+// - block 0x2C -> bank 0x6A
+importbank "scene_1502_main" "emdr_02.iso" "emdr_02_build.iso" 0xA81000 0x4000 0x4000 COPYSRCTO "base/scene_1502_main.bin"
+// importbank "scene_1502_bank69" "emdr_02.iso" "emdr_02_build.iso" 0xA83000 0x2000 0x8000 COPYSRCTO "base/scene_1502_bank69.bin"
+importbank "scene_1502_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0xAAD000 0x2000 0x8000 COPYSRCTO "base/scene_1502_bank7E.bin"
+addemptybank "scene_1502_extra" "" 0 0x17F0 0xE800
+
+// block 0x2C (0x48 sectors, max size 0x74)
+importbank "scene_1502_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0xB01000 0x10000 0x0000 COPYSRCTO "base/scene_1502_rsrc1a.bin"
+importbank "scene_1502_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0xB11000 0x10000 0x0000 COPYSRCTO "base/scene_1502_rsrc1b.bin"
+importbank "scene_1502_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0xB21000 0x10000 0x0000 COPYSRCTO "base/scene_1502_rsrc1c.bin"
+importbank "scene_1502_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0xB31000 0x10000 0x0000 COPYSRCTO "base/scene_1502_rsrc1d.bin"
+
+//=====
+// "04"
+//=====
+
+// dragon cave cutscene
+// existing free space in main is definitely not enough.
+// bank 86 seems to be untouched throughout.
+// - block 0x2F -> bank 0x6A
+// - block 0x30 -> bank 0x6A
+importbank "scene_1702_main" "emdr_02.iso" "emdr_02_build.iso" 0xB81000 0x4000 0x4000 COPYSRCTO "base/scene_1702_main.bin"
+importbank "scene_1702_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0xBAD000 0x2000 0x8000 COPYSRCTO "base/scene_1702_bank7E.bin"
+addemptybank "scene_1702_extra" "" 0 0x17F0 0xE800
+
+// block 0x2F (0x67 sectors, max size 0x74)
+importbank "scene_1702_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0xBC1000 0x10000 0x0000 COPYSRCTO "base/scene_1702_rsrc1a.bin"
+importbank "scene_1702_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0xBD1000 0x10000 0x0000 COPYSRCTO "base/scene_1702_rsrc1b.bin"
+importbank "scene_1702_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0xBE1000 0x10000 0x0000 COPYSRCTO "base/scene_1702_rsrc1c.bin"
+importbank "scene_1702_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0xBF1000 0x10000 0x0000 COPYSRCTO "base/scene_1702_rsrc1d.bin"
+
+// block 0x30 (0x6F sectors, max size 0x74)
+importbank "scene_1702_rsrc2a" "emdr_02.iso" "emdr_02_build.iso" 0xC01000 0x10000 0x0000 COPYSRCTO "base/scene_1702_rsrc2a.bin"
+importbank "scene_1702_rsrc2b" "emdr_02.iso" "emdr_02_build.iso" 0xC11000 0x10000 0x0000 COPYSRCTO "base/scene_1702_rsrc2b.bin"
+importbank "scene_1702_rsrc2c" "emdr_02.iso" "emdr_02_build.iso" 0xC21000 0x10000 0x0000 COPYSRCTO "base/scene_1702_rsrc2c.bin"
+importbank "scene_1702_rsrc2d" "emdr_02.iso" "emdr_02_build.iso" 0xC31000 0x10000 0x0000 COPYSRCTO "base/scene_1702_rsrc2d.bin"
+
+//=====
+// "05"
+//=====
+
+// - block 0x32 -> bank 0x6B
+// - block 0x33 -> bank 0x6B
+// - block 0x3D -> bank 0x6B
+importbank "scene_1882_main" "emdr_02.iso" "emdr_02_build.iso" 0xC41000 0x4000 0x4000 COPYSRCTO "base/scene_1882_main.bin"
+importbank "scene_1882_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0xC6D000 0x2000 0x8000 COPYSRCTO "base/scene_1882_bank7E.bin"
+addemptybank "scene_1882_extra" "" 0 0x17F0 0xE800
+
+// block 0x32 (0x60 sectors, max size 0x70)
+importbank "scene_1882_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0xC81000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc1a.bin"
+importbank "scene_1882_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0xC91000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc1b.bin"
+importbank "scene_1882_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0xCA1000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc1c.bin"
+importbank "scene_1882_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0xCB1000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc1d.bin"
+
+// block 0x33 (0x46 sectors, max size 0x70)
+importbank "scene_1882_rsrc2a" "emdr_02.iso" "emdr_02_build.iso" 0xCC1000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc2a.bin"
+importbank "scene_1882_rsrc2b" "emdr_02.iso" "emdr_02_build.iso" 0xCD1000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc2b.bin"
+importbank "scene_1882_rsrc2c" "emdr_02.iso" "emdr_02_build.iso" 0xCE1000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc2c.bin"
+importbank "scene_1882_rsrc2d" "emdr_02.iso" "emdr_02_build.iso" 0xCF1000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc2d.bin"
+
+// block 0x3D (0x4C sectors, max size 0x70)
+importbank "scene_1882_rsrc3a" "emdr_02.iso" "emdr_02_build.iso" 0xF41000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc3a.bin"
+importbank "scene_1882_rsrc3b" "emdr_02.iso" "emdr_02_build.iso" 0xF51000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc3b.bin"
+importbank "scene_1882_rsrc3c" "emdr_02.iso" "emdr_02_build.iso" 0xF61000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc3c.bin"
+importbank "scene_1882_rsrc3d" "emdr_02.iso" "emdr_02_build.iso" 0xF71000 0x10000 0x0000 COPYSRCTO "base/scene_1882_rsrc3d.bin"
+
+//=====
+// "06"
+//=====
+
+// - block 0x35 -> bank 0x6A
+// - block 0x36 -> bank 0x6A
+importbank "scene_1A02_main" "emdr_02.iso" "emdr_02_build.iso" 0xD01000 0x4000 0x4000 COPYSRCTO "base/scene_1A02_main.bin"
+importbank "scene_1A02_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0xD2D000 0x2000 0x8000 COPYSRCTO "base/scene_1A02_bank7E.bin"
+addemptybank "scene_1A02_extra" "" 0 0x17F0 0xE800
+
+// block 0x35 (0x6B sectors, max size 0x74)
+importbank "scene_1A02_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0xD41000 0x10000 0x0000 COPYSRCTO "base/scene_1A02_rsrc1a.bin"
+importbank "scene_1A02_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0xD51000 0x10000 0x0000 COPYSRCTO "base/scene_1A02_rsrc1b.bin"
+importbank "scene_1A02_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0xD61000 0x10000 0x0000 COPYSRCTO "base/scene_1A02_rsrc1c.bin"
+importbank "scene_1A02_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0xD71000 0x10000 0x0000 COPYSRCTO "base/scene_1A02_rsrc1d.bin"
+
+// block 0x36 (0x65 sectors, max size 0x74)
+importbank "scene_1A02_rsrc2a" "emdr_02.iso" "emdr_02_build.iso" 0xD81000 0x10000 0x0000 COPYSRCTO "base/scene_1A02_rsrc2a.bin"
+importbank "scene_1A02_rsrc2b" "emdr_02.iso" "emdr_02_build.iso" 0xD91000 0x10000 0x0000 COPYSRCTO "base/scene_1A02_rsrc2b.bin"
+importbank "scene_1A02_rsrc2c" "emdr_02.iso" "emdr_02_build.iso" 0xDA1000 0x10000 0x0000 COPYSRCTO "base/scene_1A02_rsrc2c.bin"
+importbank "scene_1A02_rsrc2d" "emdr_02.iso" "emdr_02_build.iso" 0xDB1000 0x10000 0x0000 COPYSRCTO "base/scene_1A02_rsrc2d.bin"
+
+//=====
+// "07"
+//=====
+
+// awkward native american stereotype guy's dramatic death scene.
+// space is tight, similarly to intro.
+// bank 86 is NOT available (0x3FF bytes free at end?).
+// this scene is very long and has a lot of talking, so additional measures
+// may need to be taken.
+// we should probably plan on suspending and replacing the subtitle script data
+// at load transitions.
+// - block 0x38 -> bank 0x6B
+// - block 0x39 -> bank 0x6B
+// - block 0x3E -> bank 0x6B
+importbank "scene_1B82_main" "emdr_02.iso" "emdr_02_build.iso" 0xDC1000 0x4000 0x4000 COPYSRCTO "base/scene_1B82_main.bin"
+importbank "scene_1B82_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0xDED000 0x2000 0x8000 COPYSRCTO "base/scene_1B82_bank7E.bin"
+addemptybank "scene_1B82_extra" "" 0 0x17F0 0xE800
+
+// block 0x38 (0x70 sectors, max size 0x70)
+importbank "scene_1B82_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0xE01000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc1a.bin"
+importbank "scene_1B82_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0xE11000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc1b.bin"
+importbank "scene_1B82_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0xE21000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc1c.bin"
+importbank "scene_1B82_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0xE31000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc1d.bin"
+
+// block 0x39 (0x53 sectors, max size 0x70)
+importbank "scene_1B82_rsrc2a" "emdr_02.iso" "emdr_02_build.iso" 0xE41000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc2a.bin"
+importbank "scene_1B82_rsrc2b" "emdr_02.iso" "emdr_02_build.iso" 0xE51000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc2b.bin"
+importbank "scene_1B82_rsrc2c" "emdr_02.iso" "emdr_02_build.iso" 0xE61000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc2c.bin"
+importbank "scene_1B82_rsrc2d" "emdr_02.iso" "emdr_02_build.iso" 0xE71000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc2d.bin"
+
+// block 0x3E (0x62 sectors, max size 0x70)
+importbank "scene_1B82_rsrc3a" "emdr_02.iso" "emdr_02_build.iso" 0xF81000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc3a.bin"
+importbank "scene_1B82_rsrc3b" "emdr_02.iso" "emdr_02_build.iso" 0xF91000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc3b.bin"
+importbank "scene_1B82_rsrc3c" "emdr_02.iso" "emdr_02_build.iso" 0xFA1000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc3c.bin"
+importbank "scene_1B82_rsrc3d" "emdr_02.iso" "emdr_02_build.iso" 0xFB1000 0x10000 0x0000 COPYSRCTO "base/scene_1B82_rsrc3d.bin"
+
+//=====
+// "08"
+//=====
+
+// *** unlike most scenes, this one does NOT load an extra block at the start!
+//     whatever data is initially loaded is what's used until a subsequent load.
+// - block 0x3C -> bank 0x6A
+importbank "scene_1D02_main" "emdr_02.iso" "emdr_02_build.iso" 0xE81000 0x4000 0x4000 COPYSRCTO "base/scene_1D02_main.bin"
+importbank "scene_1D02_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0xEAD000 0x2000 0x8000 COPYSRCTO "base/scene_1D02_bank7E.bin"
+addemptybank "scene_1D02_extra" "" 0 0x17F0 0xE800
+
+// block 0x3C (0x5D sectors, max size 0x74)
+importbank "scene_1D02_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0xF01000 0x10000 0x0000 COPYSRCTO "base/scene_1D02_rsrc1a.bin"
+importbank "scene_1D02_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0xF11000 0x10000 0x0000 COPYSRCTO "base/scene_1D02_rsrc1b.bin"
+importbank "scene_1D02_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0xF21000 0x10000 0x0000 COPYSRCTO "base/scene_1D02_rsrc1c.bin"
+importbank "scene_1D02_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0xF31000 0x10000 0x0000 COPYSRCTO "base/scene_1D02_rsrc1d.bin"
+
+//=====
+// "GAR_VISUAL"
+//=====
+
+importbank "scene_1F82_main" "emdr_02.iso" "emdr_02_build.iso" 0xFC1000 0x4000 0x4000 COPYSRCTO "base/scene_1F82_main.bin"
+importbank "scene_1F82_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0xFED000 0x2000 0x8000 COPYSRCTO "base/scene_1F82_bank7E.bin"
+addemptybank "scene_1F82_extra" "" 0 0x17F0 0xE800
+
+//=====
+// "TIL_VISUAL"
+//=====
+
+importbank "scene_2002_main" "emdr_02.iso" "emdr_02_build.iso" 0x1001000 0x4000 0x4000 COPYSRCTO "base/scene_2002_main.bin"
+importbank "scene_2002_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x102D000 0x2000 0x8000 COPYSRCTO "base/scene_2002_bank7E.bin"
+addemptybank "scene_2002_extra" "" 0 0x17F0 0xE800
+
+//=====
+// "09"
+//=====
+
+// - block 0x42 -> bank 0x6A
+// - block 0x43 -> bank 0x6A
+importbank "scene_2082_main" "emdr_02.iso" "emdr_02_build.iso" 0x1041000 0x4000 0x4000 COPYSRCTO "base/scene_2082_main.bin"
+importbank "scene_2082_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x106D000 0x2000 0x8000 COPYSRCTO "base/scene_2082_bank7E.bin"
+addemptybank "scene_2082_extra" "" 0 0x17F0 0xE800
+
+// block 0x42 (0x6F sectors, max size 0x74)
+importbank "scene_2082_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0x1081000 0x10000 0x0000 COPYSRCTO "base/scene_2082_rsrc1a.bin"
+importbank "scene_2082_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0x1091000 0x10000 0x0000 COPYSRCTO "base/scene_2082_rsrc1b.bin"
+importbank "scene_2082_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0x10A1000 0x10000 0x0000 COPYSRCTO "base/scene_2082_rsrc1c.bin"
+importbank "scene_2082_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0x10B1000 0x10000 0x0000 COPYSRCTO "base/scene_2082_rsrc1d.bin"
+
+// block 0x43 (0x56 sectors, max size 0x74)
+importbank "scene_2082_rsrc2a" "emdr_02.iso" "emdr_02_build.iso" 0x10C1000 0x10000 0x0000 COPYSRCTO "base/scene_2082_rsrc2a.bin"
+importbank "scene_2082_rsrc2b" "emdr_02.iso" "emdr_02_build.iso" 0x10D1000 0x10000 0x0000 COPYSRCTO "base/scene_2082_rsrc2b.bin"
+importbank "scene_2082_rsrc2c" "emdr_02.iso" "emdr_02_build.iso" 0x10E1000 0x10000 0x0000 COPYSRCTO "base/scene_2082_rsrc2c.bin"
+importbank "scene_2082_rsrc2d" "emdr_02.iso" "emdr_02_build.iso" 0x10F1000 0x10000 0x0000 COPYSRCTO "base/scene_2082_rsrc2d.bin"
+
+//=====
+// "ENDING"
+//=====
+
+// space may be tight.
+// bank 86 is NOT available (loaded with data partway through the scene;
+// ~4A0+ remains empty?)
+// *** no initial load!
+// - block 0x45 -> bank 0x6B
+// - block 0x46 -> bank 0x6B
+importbank "scene_2202_main" "emdr_02.iso" "emdr_02_build.iso" 0x1101000 0x4000 0x4000 COPYSRCTO "base/scene_2202_main.bin"
+importbank "scene_2202_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x112D000 0x2000 0x8000 COPYSRCTO "base/scene_2202_bank7E.bin"
+addemptybank "scene_2202_extra" "" 0 0x17F0 0xE800
+
+importbank "scene_2202_rsrc0a" "emdr_02.iso" "emdr_02_build.iso" 0x1105000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc0a.bin"
+importbank "scene_2202_rsrc0b" "emdr_02.iso" "emdr_02_build.iso" 0x1115000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc0b.bin"
+importbank "scene_2202_rsrc0c" "emdr_02.iso" "emdr_02_build.iso" 0x1125000 0x8000 0x0000 COPYSRCTO "base/scene_2202_rsrc0c.bin"
+
+// block 0x45 (0x6D sectors, max size 0x70)
+importbank "scene_2202_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0x1141000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc1a.bin"
+importbank "scene_2202_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0x1151000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc1b.bin"
+importbank "scene_2202_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0x1161000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc1c.bin"
+importbank "scene_2202_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0x1171000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc1d.bin"
+
+// block 0x46 (0x6C sectors, max size 0x70)
+importbank "scene_2202_rsrc2a" "emdr_02.iso" "emdr_02_build.iso" 0x1181000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc2a.bin"
+importbank "scene_2202_rsrc2b" "emdr_02.iso" "emdr_02_build.iso" 0x1191000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc2b.bin"
+importbank "scene_2202_rsrc2c" "emdr_02.iso" "emdr_02_build.iso" 0x11A1000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc2c.bin"
+importbank "scene_2202_rsrc2d" "emdr_02.iso" "emdr_02_build.iso" 0x11B1000 0x10000 0x0000 COPYSRCTO "base/scene_2202_rsrc2d.bin"
+
+//=====
+// "ENDING2"
+//=====
+
+// appears to have almost no free space, which is strange -- this doesn't seem
+// all that long or complicated compared to some other scenes.
+// something with the credits? the text isn't in main, at least.
+// will have to investigate.
+// bank 86 is available throughout. however, this is also a continuation of
+// ENDING -- choosing that scene plays this one as well -- so i'm not sure
+// if the same restrictions apply here too.
+// *** no initial load!
+// - block 0x48 -> bank 0x6B
+importbank "scene_2382_main" "emdr_02.iso" "emdr_02_build.iso" 0x11C1000 0x4000 0x4000 COPYSRCTO "base/scene_2382_main.bin"
+importbank "scene_2382_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x11ED000 0x2000 0x8000 COPYSRCTO "base/scene_2382_bank7E.bin"
+addemptybank "scene_2382_extra" "" 0 0x17F0 0xE800
+
+// FIXME: uh, did i somehow just completely forget to add the segment at 0x11D5000?
+// well, the whole scene is already implemented and working, so i'm not going to
+// waste my time on it now.
+importbank "scene_2382_rsrc0a" "emdr_02.iso" "emdr_02_build.iso" 0x11C5000 0x10000 0x0000 COPYSRCTO "base/scene_2382_rsrc0a.bin"
+importbank "scene_2382_rsrc0b" "emdr_02.iso" "emdr_02_build.iso" 0x11E5000 0x8000 0x0000 COPYSRCTO "base/scene_2382_rsrc0b.bin"
+
+// block 0x48 (0x68 sectors, max size 0x70)
+importbank "scene_2382_rsrc1a" "emdr_02.iso" "emdr_02_build.iso" 0x1201000 0x10000 0x0000 COPYSRCTO "base/scene_2382_rsrc1a.bin"
+importbank "scene_2382_rsrc1b" "emdr_02.iso" "emdr_02_build.iso" 0x1211000 0x10000 0x0000 COPYSRCTO "base/scene_2382_rsrc1b.bin"
+importbank "scene_2382_rsrc1c" "emdr_02.iso" "emdr_02_build.iso" 0x1221000 0x10000 0x0000 COPYSRCTO "base/scene_2382_rsrc1c.bin"
+importbank "scene_2382_rsrc1d" "emdr_02.iso" "emdr_02_build.iso" 0x1231000 0x10000 0x0000 COPYSRCTO "base/scene_2382_rsrc1d.bin"
+
+//=====
+// "OS_01"
+//=====
+
+importbank "scene_2482_main" "emdr_02.iso" "emdr_02_build.iso" 0x1241000 0x4000 0x4000 COPYSRCTO "base/scene_2482_main.bin"
+importbank "scene_2482_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x126D000 0x2000 0x8000 COPYSRCTO "base/scene_2482_bank7E.bin"
+addemptybank "scene_2482_extra" "" 0 0x17F0 0xE800
+
+//=====
+// "OS_02"
+//=====
+
+importbank "scene_2502_main" "emdr_02.iso" "emdr_02_build.iso" 0x1281000 0x4000 0x4000 COPYSRCTO "base/scene_2502_main.bin"
+importbank "scene_2502_bank7E" "emdr_02.iso" "emdr_02_build.iso" 0x12AD000 0x2000 0x8000 COPYSRCTO "base/scene_2502_bank7E.bin"
+addemptybank "scene_2502_extra" "" 0 0x17F0 0xE800
+
+//============================
+// map scripts
+//============================
+
+//importbank "map02_script" "out/maps/map02/indexAndScripts.bin" "out/maps/map02/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map02_script" "out/maps/map02/indexAndScripts.bin" "out/maps/map02/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map03_script" "out/maps/map03/indexAndScripts.bin" "out/maps/map03/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map04_script" "out/maps/map04/indexAndScripts.bin" "out/maps/map04/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map05_script" "out/maps/map05/indexAndScripts.bin" "out/maps/map05/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map06_script" "out/maps/map06/indexAndScripts.bin" "out/maps/map06/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map07_script" "out/maps/map07/indexAndScripts.bin" "out/maps/map07/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map08_script" "out/maps/map08/indexAndScripts.bin" "out/maps/map08/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map09_script" "out/maps/map09/indexAndScripts.bin" "out/maps/map09/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map0A_script" "out/maps/map0A/indexAndScripts.bin" "out/maps/map0A/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map0B_script" "out/maps/map0B/indexAndScripts.bin" "out/maps/map0B/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map0C_script" "out/maps/map0C/indexAndScripts.bin" "out/maps/map0C/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map0D_script" "out/maps/map0D/indexAndScripts.bin" "out/maps/map0D/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map0E_script" "out/maps/map0E/indexAndScripts.bin" "out/maps/map0E/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map0F_script" "out/maps/map0F/indexAndScripts.bin" "out/maps/map0F/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map10_script" "out/maps/map10/indexAndScripts.bin" "out/maps/map10/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map11_script" "out/maps/map11/indexAndScripts.bin" "out/maps/map11/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map12_script" "out/maps/map12/indexAndScripts.bin" "out/maps/map12/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map13_script" "out/maps/map13/indexAndScripts.bin" "out/maps/map13/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map14_script" "out/maps/map14/indexAndScripts.bin" "out/maps/map14/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map15_script" "out/maps/map15/indexAndScripts.bin" "out/maps/map15/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map16_script" "out/maps/map16/indexAndScripts.bin" "out/maps/map16/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map17_script" "out/maps/map17/indexAndScripts.bin" "out/maps/map17/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map18_script" "out/maps/map18/indexAndScripts.bin" "out/maps/map18/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map19_script" "out/maps/map19/indexAndScripts.bin" "out/maps/map19/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map1A_script" "out/maps/map1A/indexAndScripts.bin" "out/maps/map1A/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map1B_script" "out/maps/map1B/indexAndScripts.bin" "out/maps/map1B/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map1C_script" "out/maps/map1C/indexAndScripts.bin" "out/maps/map1C/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map1D_script" "out/maps/map1D/indexAndScripts.bin" "out/maps/map1D/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map50_script" "out/maps/map50/indexAndScripts.bin" "out/maps/map50/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map51_script" "out/maps/map51/indexAndScripts.bin" "out/maps/map51/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map52_script" "out/maps/map52/indexAndScripts.bin" "out/maps/map52/indexAndScripts.bin" 0x0 0x0 0x0
+importbank "map53_script" "out/maps/map53/indexAndScripts.bin" "out/maps/map53/indexAndScripts.bin" 0x0 0x0 0x0
+
+//importbank "maintext" "zero4.pce" "zero4_build.pce" 0x10000 0x8000 0x4000
+//addemptybank "newtext" "zero4_build.pce" 0x80000 0x8000 0x4000
+
+outputinclude "asm/gen/metabanks.inc"

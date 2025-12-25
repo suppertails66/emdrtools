@@ -1,0 +1,14 @@
+.define auto_rawstringMainBank metabank_error_main
+.define auto_rawstringMainBankName "error_main"
+.define auto_pushToPrintingStack $55C7
+.define auto_pushToPrintingStack_end $55D1
+.define auto_popFromPrintingStack $55D1
+.define auto_popFromPrintingStack_end $55DC
+.define auto_zp_printingStackPos $61
+.define auto_pushCurrentTextState $557B
+.define auto_pushCurrentTextState_end $5595
+.define auto_popPrevTextState $5595
+.define auto_popPrevTextState_end $55AF
+.define auto_numPushedTextStates $2B52
+.define auto_outputLeadingDigitsAsSpace $5241
+.define auto_outputLeadingDigitsAsSpace_end $526B

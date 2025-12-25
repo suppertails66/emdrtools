@@ -1,0 +1,9 @@
+  unbackgroundMetabank "error_main",$5B00,$5B55
+  unbackgroundMetabank "error_main",$5B56,$5BA0
+  unbackgroundMetabank "error_main",$5BA1,$5BD1
+  unbackgroundMetabank "error_main",$5BD2,$5BF9
+  unbackgroundMetabank "error_main",$5BFA,$5C15
+  unbackgroundMetabank "error_main",$5C16,$5C49
+  unbackgroundMetabank "error_main",$5C4A,$5C76
+  unbackgroundMetabank "error_main",$5C77,$5C99
+  unbackgroundMetabank "error_main",$5C9A,$5CBB

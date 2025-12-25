@@ -1,0 +1,17 @@
+set basepattern=0x00
+set patternoffset=0
+
+set xorigin=128
+set yorigin=128
+
+add x=0x00  y=0x00 w=32 h=16 pri=1 pal=14
+add x=0x00  y=0x10 w=32 h=16 pri=1 pal=14
+add x=0x00  y=0x20 w=32 h=16 pri=1 pal=14
+add x=0x00  y=0x30 w=32 h=16 pri=1 pal=14
+add x=0x20  y=0x00 w=32 h=16 pri=1 pal=14
+add x=0x20  y=0x10 w=32 h=16 pri=1 pal=14
+add x=0x20  y=0x20 w=32 h=16 pri=1 pal=14
+add x=0x20  y=0x30 w=32 h=16 pri=1 pal=14
+
+#outputSprites "out/rsrc/shoot_boxes_sprites.bin"
+outputPreviewGrp "test_preview.png"

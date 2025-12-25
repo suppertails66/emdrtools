@@ -1,0 +1,156 @@
+set basepattern=0x00
+set patternoffset=0
+
+set xorigin=128
+set yorigin=128
+
+# top
+
+add x=0x00  y=0x00 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0x10 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0x20 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0x30 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0x40 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0x50 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0x60 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0x70 w=32 h=16 pri=1 pal=1
+
+add x=0x20  y=0x00 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0x10 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0x20 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0x30 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0x40 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0x50 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0x60 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0x70 w=32 h=16 pri=1 pal=1
+
+add x=0x40  y=0x00 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0x10 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0x20 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0x30 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0x40 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0x50 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0x60 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0x70 w=32 h=16 pri=1 pal=1
+
+add x=0x60  y=0x00 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0x10 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0x20 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0x30 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0x40 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0x50 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0x60 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0x70 w=32 h=16 pri=1 pal=1
+
+add x=0x80  y=0x00 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0x10 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0x20 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0x30 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0x40 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0x50 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0x60 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0x70 w=32 h=16 pri=1 pal=1
+
+add x=0xA0  y=0x00 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0x10 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0x20 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0x30 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0x40 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0x50 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0x60 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0x70 w=32 h=16 pri=1 pal=1
+
+add x=0xC0  y=0x00 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0x10 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0x20 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0x30 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0x40 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0x50 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0x60 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0x70 w=32 h=16 pri=1 pal=1
+
+add x=0xE0  y=0x00 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0x10 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0x20 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0x30 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0x40 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0x50 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0x60 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0x70 w=32 h=16 pri=1 pal=1
+
+# bottom
+
+add x=0x00  y=0x80 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0x90 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0xA0 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0xB0 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0xC0 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0xD0 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0xE0 w=32 h=16 pri=1 pal=1
+add x=0x00  y=0xF0 w=32 h=16 pri=1 pal=1
+
+add x=0x20  y=0x80 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0x90 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0xA0 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0xB0 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0xC0 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0xD0 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0xE0 w=32 h=16 pri=1 pal=1
+add x=0x20  y=0xF0 w=32 h=16 pri=1 pal=1
+
+add x=0x40  y=0x80 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0x90 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0xA0 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0xB0 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0xC0 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0xD0 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0xE0 w=32 h=16 pri=1 pal=1
+add x=0x40  y=0xF0 w=32 h=16 pri=1 pal=1
+
+add x=0x60  y=0x80 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0x90 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0xA0 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0xB0 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0xC0 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0xD0 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0xE0 w=32 h=16 pri=1 pal=1
+add x=0x60  y=0xF0 w=32 h=16 pri=1 pal=1
+
+add x=0x80  y=0x80 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0x90 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0xA0 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0xB0 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0xC0 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0xD0 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0xE0 w=32 h=16 pri=1 pal=1
+add x=0x80  y=0xF0 w=32 h=16 pri=1 pal=1
+
+add x=0xA0  y=0x80 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0x90 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0xA0 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0xB0 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0xC0 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0xD0 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0xE0 w=32 h=16 pri=1 pal=1
+add x=0xA0  y=0xF0 w=32 h=16 pri=1 pal=1
+
+add x=0xC0  y=0x80 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0x90 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0xA0 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0xB0 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0xC0 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0xD0 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0xE0 w=32 h=16 pri=1 pal=1
+add x=0xC0  y=0xF0 w=32 h=16 pri=1 pal=1
+
+add x=0xE0  y=0x80 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0x90 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0xA0 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0xB0 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0xC0 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0xD0 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0xE0 w=32 h=16 pri=1 pal=1
+add x=0xE0  y=0xF0 w=32 h=16 pri=1 pal=1
+
+#outputSprites "out/rsrc/shoot_boxes_sprites.bin"
+#outputPreviewGrp "test_preview.png"

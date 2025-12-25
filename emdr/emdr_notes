@@ -1,0 +1,2321 @@
+== memory ==
+$2020 = various system flags
+  - bit 7 = debug enable, sort of. has many effects.
+            the game will activate this if one of various checks for development
+            hardware succeeds during bootup (which does not happen on retail
+            units, obviously).
+            note that some of the things it seems to affect may not work
+            outside of a dev environment (the BRK error handler checks this and
+            apparently tries to run alternate code if enabled, for instance).
+      - holding down as game boots will go to test menu
+      - selecting "run" in battle allows you to choose to win, lose, or escape
+      - can hold button 1 on overworld to run
+      - can skip cutscenes with run
+      - maybe other things, haven't really checked
+  - bit 4 = set if arcade card present?
+$2086 = flags
+  - bit 7 = enable debug features (run+select for overworld debug menu,
+    hold button 1 to run, etc.).
+    this seems to be set when a new game is started if bit 7 of $2020 is set.
+
+== mem allocation for main gameplay ==
+- pages 68-71 = fixed resources?
+- page 72 = decompressed data for current map zone?
+            updated whenever player walks far enough in any direction
+- pages 73-86 = per-map data?
+- page 87 = "special".
+            loaded to MPR7 except when built-in bios functions are called.
+            used for decompression buffer, various misc memory?
+
+== programs ==
+  - block 01: main game
+  - block 1E: mb128 manager
+  - block 1F: "error program"?
+              used for showing super system card message.
+              apparently this is supposed to take a parameter of 0-3 in A to
+              determine behavior, but anything other than 0 seems to crash...?
+  - blocks 20-4E are mostly cutscene programs or related resources, but also contain
+    the following non-cutscene programs
+    - block 24: visual mode
+    - block 27: startup scene
+    - block 4B: casino shooting game
+      - no real text that isn't already in english.
+        retry menu is a prebaked sprite overlay.
+        - though it actually DOES contain a bunch of strings explaining how to play.
+          the explanation seem to have been moved to the overworld for the final.
+          same goes for casino slots, though that also does contain actual used,
+          printed text.
+    - block 4C: casino slots game
+    - block 4D: psg test 2 (mislabeled as 4E in visual selector)
+    - block 4E: psg test 1
+
+== maps ==
+  - to quickly test jumping to a specific map, enable debug and edit the
+    following locations in physical memory to change the target warp for
+    uruwan village:
+    $D3A05 = target block num ("map num")
+    $D3A06 = target "spawn index"?
+  - disc blocks 02-1D, inclusive?
+    - but block 4f looks like it has a map header.
+      doesn't follow the same layout as other maps, though...
+    - maps at 4F+ look like they might be old versions or duplicates of actual maps?
+      but maybe they're just rarely-used variants or something.
+      - 4F = ? can't get to load by hacking warp menu.
+             only map i can find that has actual routines assigned to the jump table
+             at the start of the map header.
+             first two are just rts, but third one does something.
+             appears to start by calling $3842, which is not a valid code location.
+             maybe this is another leftover from ys or something?
+             - this can't possibly be valid, the size is listed as 0xFF in the
+               block index
+      - 50 = unfinished version of the final "world map" area, with the big ocean
+             dungeon simply a large discolored void?
+             leaving and returning puts you on block 07 map instead.
+             actually, maybe this is what happens if you return to this area after
+             completing the dungeon?
+      - 51 = final dungeon dupe?
+      - 52 = carriage travel map?
+      - 53 = ? can't get to load
+      - maps seem to end there
+    - and since i happened to notice this and am amused by it, i'll just note down
+      that the unused area at the end of the maps seems to be filled with leftover
+      junk. the block F map ends in what appears to be script data from the US
+      version of Ys, of all things (also developed by Alfa System).
+  - header:
+    +0x00 = 3b jmp to init routine
+    +0x03 = 3b jmp to ???
+    +0x06 = 3b jmp to ???
+    +0x09 = 3b scripting data block ref?
+      - "ref" entries take the following form:
+        - 1b base bank num
+        - 2b offset from base position to start
+      - script data block appears to begin with a table of pointers to...
+        uh, different stuff?
+        possibly this is just a generic resource table and exact contents
+        of each item are map-specific.
+        at least some of these are pointers to (pointers to?) null-terminated
+        script lists with entries of the form:
+          - 1b script ID
+          - 2b pointer to data
+        all "pointers" are offsets relative to the start of the overall map data
+        (NOT the script block?)
+    +0x0C = 3b text block ref
+    +0x0F = 3b block5 ref
+      - indicates location of a "linked list" consisting of a series of sequential
+        objects, the first word of each of which is its size (inclusive of those
+        two bytes)
+    +0x12 = 3b sound data block ref
+      - see setup code around ~79CA in game_82_bank6C.
+        this is registered with the psg bios and presumably uses the usual format.
+  - if map exceeds 0x50 sectors in size, the data past the first 0x50 sectors
+    goes to the adpcm buffer.
+    this data is a linked list in the same format as block5, and appears to be
+    specially and separately accessed?
+
+== map scripting ==
+  see game_bank6E.
+  
+  ops 0x2D and 0x4C can call arbitrary hardcoded routines in the map block, so watch out!
+  
+  adpcm:
+    - op 0x41: stuff + op 0x5B
+    - op 0x55: read data to adpcm buffer?
+    - op 0x5B: play adpcm?
+  window-related ops:
+    - op 0x16: open a window using previously set parameters
+    - op 0x5D: open some window, probably a specific display
+    - op 0x65: close window?
+  printing-related ops:
+    - op 0x35: appears to print one character embedded in the script itself.
+               what's this for?
+    - op 0x68: immediately print the same money display as op 0x69, but to a 0x15 by 0x3 box
+    - op 0x69: immediately print the player's money display as shown in shops,
+               using a hardcoded string (所持金...プルス)
+    - op 0x6D: print something to a fixed-size window
+    - op 0xA1: print a string in dialogue window? (opening new one if none already open)
+      - 1b target string index (within current string table)
+    - op 0xA3: instantly prints prepped text at whatever current print pos is
+      - 1b target string index (within current string table)
+    - op 0xB7: print a string in dialogue window? (opening new one if none already open)
+      no arguments -- target string num is prewritten to $99
+  tangentially related ops:
+    - op 0xD5: write byte value at top of stack to a target.
+               used for setting up nonstandard windows, typically as:
+               D5 17 -> write top of stack to window x
+               E0    -> pop stack
+               ...sequence to push to stack (typically CE XX)...
+               D5 18 -> write top of stack to window y
+               E0    -> pop stack
+               etc.
+               i would have expected this to be relegated to a single subroutine
+               for each window type, but surprisingly, the script data seems
+               to be riddled with such sequences for e.g. the party chat help
+               feature.
+  
+  important stack op targets:
+    byte
+      - 0x17 = $2077 (window x)
+      - 0x18 = $2078 (window y)
+      - 0x19 = $2079 (window w)
+      - 0x1A = $207A (window h)
+
+0A 05 0C 03
+
+- typical custom windows can be located by scanning for this sequence:
+  D5 1A E0 16 A1
+  - D5 1A = write byte value from stack to target 1A = window h
+  - E0 = pop stack
+  - 16 = open window
+  - A1 XX = print string XX from current table
+  from this, it's possible to work backward to find the sequence for
+  pushing all the window params
+- probably the easiest thing to do is locate all custom windows which are
+  only large enough for one line of text (h <= 4) by scanning, and
+  replace the window open op with a new op (probably replacing opcode B5)
+  that looks ahead to the param of the subsequent A1 op to get the target
+  string id.
+  we can then compute the width of that at runtime and set the box's size
+  and position accordingly to fit it.
+
+== targets for std manip script ops (D0-DF) ==
+
+Targets for byte ops (D0-D7):
+  00: $2FEB
+  01: $263A (pendingMapRsrcId)
+  02: $263B ("pendingSubmapId?" scripts write this when triggering submap switch. copied to scriptStringTableTarget as part of map load process?)
+  03: $263C
+  04: $3252
+  05: $322F
+  06: $3230
+  07: $3236
+  08: $3235
+  09: $3237
+  0A: $3238
+  0B: $323A
+  0C: $3239
+  0D: $2099
+  0E: $209A
+  0F: $3280
+  10: $6888
+  11: $6888
+  12: $6888
+  13: $2071 (currentTargetScreenX)
+  14: $2072 (currentTargetScreenY)
+  15: $35AA
+  16: $2640
+  17: $2077 (printWindow_baseTileX)
+  18: $2078 (printWindow_baseTileY)
+  19: $2079 (printWindow_tileW)
+  1A: $207A (printWindow_tileH)
+  1B: $2073 (windowTextCurrentX)
+  1C: $2074 (windowTextCurrentY)
+  1D: $311B (windowTextBaseX)
+    - note that windowTextBaseY ($311C) is NOT a possible target
+  1E: $20AC
+  1F: $EDB9
+  20: $327A (scriptStringTableTarget)
+  21: $3253
+  22: $3254
+  23: $3255
+  24: $3256
+  25: $3257
+  26: $3258
+  27: $3259
+  28: $325A
+  29: $325B
+  2A: $325C
+  2B: $325D
+  2C: $325E
+  2D: $325F
+  2E: $3260
+  2F: $3261
+  30: $3262
+  31: $3263
+  32: $3264
+  33: $3265
+  34: $3266
+  35: $3267
+  36: $3268
+  37: $3269
+  38: $326A
+  39: $326B
+  3A: $326C
+  3B: $326D
+  3C: $326E
+  3D: $326F
+  3E: $3270
+  3F: $3271
+  40: $3272
+  41: $35B1
+  42: $3281
+  43: $327C
+  44: $327D
+  45: $3282
+  46: $3283
+  47: $3284
+  48: $6888
+  49: $20AF
+  4A: $20AE
+  4B: $35B3
+  4C: $35B2
+  4D: $35AB
+  4E: $35A8
+  4F: $35BC
+  50: $2641
+  51: $348D
+  52: $2228 (this is JOY, i think?)
+  53: $222D (JOYTRG?)
+  54: $6888
+  55: $6888
+  56: $35B6
+  57: $263E
+  58: $263F
+  59: $263D
+  5A: $20A4 (scriptIndexItem)
+  5B: $2FE7
+  5C: $323C
+  5D: $6888
+  5E: $3288
+  5F: $6888
+  60: $6888
+  61: $2088
+  62: $6888
+  63: $322D
+  64: $6888
+  65: $2086
+  66: $261F
+  67: $221F
+  68: $20F3
+  69: $3476
+  6A: $3477
+  6B: $3478
+  6C: $3479
+  6D: $347A
+  6E: $3481
+  6F: $3482
+  70: $348B
+  71: $348C
+  72: $3240
+
+Targets for word ops (D8-DF):
+  00: $2FDD
+  01: $2FDF
+  02: $2FE1
+  03: $2FE3
+  04: $2FE5
+  05: $2068
+  06: $206A
+  07: $2F51
+  08: $2F53
+  09: $2F55
+  0A: $2F57
+  0B: $3231
+  0C: $3233
+  0D: $3253
+  0E: $3255
+  0F: $3257
+  10: $3259
+  11: $325B
+  12: $325D
+  13: $325F
+  14: $3261
+  15: $3263
+  16: $3265
+  17: $3267
+  18: $3269
+  19: $326B
+  1A: $326D
+  1B: $326F
+  1C: $3271
+  1D: $327E
+  1E: $204C
+  1F: $204E
+  20: $3283
+  21: $2046
+  22: $2048
+  23: $35AC
+  24: $35AE
+  25: $347B
+  26: $347D
+  27: $347F
+  28: $3487
+  29: $3489
+  2A: $2B82
+  2B: $2B84
+  2C: $2B86
+  2D: $EDEB
+  2E: $EDED
+  2F: $EDEF
+  30: $3471
+
+
+== general strategy ==
+  - original text printing system is very specifically, and very unfortunately, designed to only position text with a granularity of a half-tile on both axes.
+    this is fine for y, but a no-go for x.
+    - best strategy is probably to use a variation on the old trick -- use the game's existing x/y/w/h parameters as reset flags, and otherwise ignore them and use our own new fine-grained x and y tracking.
+      - remove any code in the printing module that updates the original x/y position while keeping track of the last values seen. if any relevant parameter changes, the game manually changed the target printing location, and we need to reset our new fine variables based on those values.
+  - printing code is reused in multiple modules, so we must macroize it
+  - we can take advantage of the character nametags to guess window sizes.
+    any string that begins with a portraited character nametag (アトルシャン, タムリン,
+    etc.) will be in a reduced-width window alongside a portrait 99% of the time.
+    exceptions are few and far between, so we can assume that the nametag sequence
+    alone indicates that we should use assume reduced box width.
+    - do some minimal script parsing to guess box sizes, but apply these to
+      only one box, then revert to the normal default box size.
+      box management is too complicated to actually try to maintain the correct
+      state.
+    - should probably have the script build stage output an asm include with
+      defines for the maximum width of every string.
+      then we can use that to quickly generate updated position/size data for
+      non-default boxes as needed.
+
+== cutscene strategy ==
+  - should probably macro-ize the cutscene system and patch everything within the master metabank file.
+    this is probably not necessary for this game, but separately patching the cutscenes has always been dicey, and it's probably the better general strategy.
+    trying to get wla-dx to link the file together is another possibility, but i frankly don't trust it to not screw me over somehow if i try that.
+    - actually, the namespace support on the INCLUDE directive may be enough to avoid having to jump through a million hoops to manually add label prefixes to everything. will have to look into that.
+      however, we would still have to deal with feeding parameters to the included file to get it to target the correct metabank(s), apply any module-specific hacks, etc., so macros will surely still be necessary on some level.
+  - most cutscenes have enough spare room to just shove the entire subtitling system into the fixed area, but several do not or may not:
+    - scene_1182_main ("FLUSH BACK" -- probably mislabeled, as this is actually the startup prologue)
+    - scene_1702_main ("04" -- dragon cave cutscene)
+    - scene_1B82_main ("07" -- that one guy's dramatic death scene and the archer guy's intro)
+    - scene_2202_main ("ENDING")
+    - scene_2382_main ("ENDING2" -- includes credits sequence)
+  - of these, dragon cave and ending2 definitely don't have room in the fixed area for everything. we should plan on all resources being banked in during vblank, with as little fixed-area code used as possible.
+  - we may also need to make it possible to have the subtitle script data itself replaced when the game loads in new resources from disc.
+    - add an op that "shuts down" the subtitle system so that the script data is no longer accessed, then hack the loader routine to copy in whatever new data is needed and set a flag to indicate that subtitles should be resumed (also setting the new location, of course)
+      - perhaps we should set things up so that MPR4 is dedicated to the subtitle engine, while MPR5-6 is dedicated to the script data? the source bank for the script data can then easily be dynamic. this will faciliate locating the new script data wherever in RAM is convenient (e.g. just tack it on to the existing load.)
+        - could potentially even avoid the need to hack the load routine if we're clever. the end of the first script sets up the location of the new script data, using a special op that checks for a four-byte signature sequence at location B (the end of the script data). when the signature is detected, we know the new script data has finished loaded, and we jump to location A (the start of the data).
+          - ... though of course this is basically pointless if the game shuts off the screen/irq interrupts while loading, which seems very likely
+  - on closer inspection, the game never touches a substantial portion of
+    bank 87 in any cutscene ($800-$1C00+), so we can probably just load
+    whatever code and script resources we need there
+
+== main printing system ==
+  - used in game, mbman, and error
+  - underlying code is almost identical, but pieces are shuffled around.
+    looks like code was split across several different files, which were included
+    in a different order in the game module.
+    - GAME:
+      - print_12x16
+      - print_commonRsrc
+      - print_8x8
+      - print_8x16
+      - print_???Rsrc?
+      - print_windowRsrc?
+      - print_fontRsrc?
+      - print_???Rsrc2
+    - MBMAN/ERROR:
+      - print_12x16
+      - print_windowRsrc?
+        * the farcall at $6677 in game is absent here!
+      * print_nonGameSpecial
+        - not found in game module
+        - this is a single routine.
+          a nearby call in print_windowRsrc that is a farcall in game is instead
+          a direct call to this in mbman/error.
+        - something strange is going on here; the farcall in game is nonsense
+          that jumps into the middle of an instruction (in a way that is almost
+          certainly not intended to happen -- the upper byte of an address is
+          executed as an opcode).
+          i assume it has something to do with the fact that the "valid" version
+          of this used in mbman/error is jumping to a (routine+3) location in order
+          to hit an alternate entry point.
+          in any case, game presumably never calls this.
+          if it does, it works only by accident.
+      - print_8x16
+      - print_8x8
+      - print_fontRsrc?
+      - print_commonRsrc
+      - print_???Rsrc?
+      - print_???Rsrc2
+  - there are very small differences in game code vs mbman/error code.
+    at least one farcall in game is a regular call in mbman/error, and at least
+    one call was removed entirely.
+    these differences seem to be rare, though.
+  - mbman and error are essentially identical, including all the same code in the
+    same order. however, error differs slightly because it has to call bios routines
+    directly instead of going through the usual indirection system, resulting in
+    small changes.
+  - strategy:
+    - we need to track the 2-bit "subpixel" for the current window.
+      this should be in globally accessible memory, since we may need to access it
+      from multiple banks for certain calculations.
+      - we should be able to stick an additional byte in the stack area for this purpose;
+        for game module, ~$2140 should never be touched by the script or system stack.
+    - independently of the subpixel byte, the normal half-tile x-position is always kept
+      updated with its proper position.
+      - this will keep e.g. the menu options registration system working without
+        modification
+        - though we may have to add a hack for getting sub-x to a known value
+          for aligning horizontal options in scripts
+      - whenever we run a print routine, we save the final values of the original
+        x/y/w/h params.
+        the next time we run a print routine, we check that the current values match
+        the old ones; if not, subpixel x is reset.
+    - the game has capabilities for saving and restoring window x/y/w/h as part of
+      its management system.
+      i'm not sure we'll have to deal with this explicitly; i don't know if there's
+      any situation where the game expects to print text, open a window, then pop that
+      window and immediately print more text that immediately follows its stopping
+      position in the initial box.
+      but if so, we should make a bank-local stack and save/restore the subpixel
+      byte on it whenever a save/restore occurs.
+
+COLOR LIST:
+  - 0 = "transparent" (background color)
+  - 1 = white
+  - 2 = yellow
+  - 3 = green
+  - 4 = red
+  - 5 = light blue
+  - 6 = dark blue
+  - 7 = pink
+
+TODO:
+  - what the hell is going on with map-04-table-06-0005_0 and related?
+  - the filler portion of the map0A rsrc chunk contains raw source for part of a 相談 script, which might be a useful reference (see below)
+  - modify op 01 (register selection option) to automatically round up position?
+    i.e. if subx nonzero, clear it and increment coarse x.
+    - though this wouldn't really do much to help the case of horizontally
+      aligned options in the script that are space-padded to reach the hardcoded
+      boundary of the selector, so maybe there's not much point
+
+631A
+
+== track 16 (1182, "flashback") ==
+
+(a "trailer" made up of dialogue from various cutscenes; will pull audio less drowned out by background music from those later)
+
+アトルシャン：オストラコン！
+
+オストラコン：こいつを活かす[か?]殺す[か?]、貴様たち次第というわけだ
+
+タムリン：何するの！？離して！
+
+アトルシャン：タムリン！！
+
+サオシュヤント (i think?)：気を付けろ！[辺場?]が[崩れる?]ぞ！
+
+アトルシャン：君を守るって約束が、果たせないんじゃないかって
+
+タムリン：守るって・・・あなたは・・・？
+
+ハスラム：気のせいじゃない[???]。何も[???]
+
+ファルナ：お父様！！
+
+アトルシャン：もし[??]・・・あなたがエメラルドドラゴンなのですか！？
+
+エメラルドドラゴン！
+
+== track 17 (prologue) ==
+
+イシュバーン。大陸の西の辺境に位置する聖なる大地を、人はそう呼んだ。温暖な気候、[豊潤?]な土、清らか水、そこで育まれる生命。そういった物すべてが生きとし生ける物にとって、聖地と呼ぶに相応しい楽園だった。そしてその聖地における人の歴史は、ドラゴンとの共存に始まったのである。
+
+[from this point on, voiceover roughly matches original pc intro, with various tweaks]
+
+時を遡ること、数千年。イシュバーンの大地に、いつの頃からか、ドラゴン達が住み着くようになった。本来気性が激しく、人間達と共存できるはずもないドラゴン達が、この土地の温暖な気候のせいか、あるいは大地の持つ不思議な力のためか、人間の言葉を理解し、他の種族と共存する道を選んでいた。
+
+しかし、幸福で平穏な日々は、そう長くは続かなかった。聖なる大地に、何者かが呪いをかけた[の?]。
+
+そして楽園は、一瞬にして地獄と化した。忌まわしき呪いは、なぜかドラゴンだけを襲い、その魂を喰らい尽くした。
+
+万物の霊長であったはずのドラゴン達がなす術[もなく?]、ただ仲間が死んでいく様を、見守る他[なかったとの?]である。
+
+ドラゴン達は、イシュバーンからいずことも知れぬ地へ去っていった。
+
+それから、二千年の時が流れた。
+
+== track 18 (departure to ishbern) ==
+
+二十年前に、イシュバーンに突如強大な城「魔王殿」が出現した。それは、人間と魔族との戦乱の始まりであった。
+
+魔王の軍勢に対抗する[か?????]派遣された王国軍。その健闘により、長期化した戦いは人間達の勝利に終わるかと思われた。
+
+だが・・・
+
+一人の男の出現により、戦局は一変した。その男の名は・・・
+
+オストラコン。
+
+タムリン：早くて、アトルシャン！
+
+== track 19 (atolshan/tamrin farewell 1) ==
+
+アトルシャン：どうしたんだい？タムリン
+  さっき、白龍のじいさんに呼ばれてたみたいだけど
+タムリン：アトルシャン・・・
+  私、イシュバーンへ帰ることにしたわ
+アトルシャン：なんだって！？そんな！嘘だろ！！
+　そうか・・・あのじいさんがまた余計な事を・・・！
+タムリン：違うのよ、アトルシャン！
+　本当は、もっと前から白龍様に[勧められていた?]事なの
+　人は、人の中で生きるのが幸せだって
+アトルシャン：タムリン・・・
+タムリン：[あ?]たしも出来る事なら、アトルシャンと一緒に暮らしていたい
+  でも、私は人間なのよ
+  このままここで暮せば、いつかきっと、辛い別れの日が来る
+  だから、私はイシュバーンに帰って、人の幸せというものを探してみるわ
+
+== track 20 (atolshan/tamrin farewell 2) ==
+  
+アトルシャン：そうか・・・
+  タムリンがそこまで考えているんだったら、もう何も言わないよ
+タムリン：アトルシャン・・・
+
+アトルシャン：これは角笛にして持っていくんだ
+タムリン：え・・・
+アトルシャン：僕の助けが必要になった時に、それ[を吹く?]んだ
+　僕は、角笛の音を聞き逃さない
+　君がどこに[いた?]としても、必ず駆けつける
+　約束だよ、タムリン
+
+== track 21 (atolshan/tamrin reunion 1) ==
+
+アトルシャン：タムリン！
+タムリン：えっ？
+アトルシャン：よかった！無事だったんだね！
+　ほんとに心配したんだよ！
+　君を守るって約束を、果たせないんじゃないかって
+タムリン：「守る」って・・・あなたは？
+アトルシャン：はは、さぁ
+  こんな[息が詰まっちゃい?]そうなところは、さっさと引き上げてしまう！
+
+タムリン：アトルシャン！！
+
+== track 22 (atolshan/tamrin reunion 2) ==
+
+タムリン：あっ、アトルシャン！
+アトルシャン：ぐぅ・・・
+　ち、力が・・・抜けていく・・・
+　これが・・・ドラゴンにかけられた呪い・・・なのか・・・？
+タムリン：アトルシャン、しっかりして！
+アトルシャン：あは・・・はぁ・・・
+　かっこいいところ見せようと思ってたのに・・・
+　[笑いながら?]・・・情けなくないよ
+タムリン：ううん、そんなことない！
+　やっぱりアトルシャンは、すごく強くて最高にかっこいい！
+　大好きよ、アトルシャン！
+アトルシャン：タ、タムリン・・・
+
+== track 23 (silver dragon cave 1) ==
+
+アトルシャン：ここは・・・？
+ハスラム：はぁ？なんだ。
+　暗くて何も見えやしないぞ。
+ファルナ：広すぎて、灯りが奥まで届かないのよ。
+タムリン：洞窟の底に、こんな大きな空洞が広がっていたなんて・・・
+タムリン（？）：あっ！気を付けて！
+　奥に何かいるわよ！
+アトルシャン：え？
+　うわぁ！
+ファルナ：危ないのよ、ハスラム！
+ハスラム：ええ？何も見えやしないぜ。
+　気のせいじゃないのか？タムリン。
+ファルナ：ハ・・・ハスラム・・・
+　後ろ・・・
+ハスラム：ああ？
+ハスラム：うわぁ！
+
+== track 24 (silver dragon cave 2) ==
+
+アトルシャン：待って！ハスラム！
+銀竜：賢明だな。
+ハスラム：に、人間の言葉を喋るのか？
+銀竜：その剣を抜いていれば、お前たち全員消し炭になっていたところだ
+　我が眠りを妨げし者よ、命のある内にここから立ち去るが良い
+アトルシャン：お待ち下さい！
+　もし[は?]、あなたがエメラルドドラゴンなのですか！？
+銀竜：人間が、なぜその名前を・・・？
+　・・・そうか。
+　お前は人間ではないな。
+　龍の[子か?]。
+ハスラム：なんだって！？
+ファルナ：龍って、どういうこと？
+タムリン：アトルシャン・・・
+アトルシャン：我が名はアトルシャン。
+　白龍様より、この銀の鱗を授かり、イシュバーン[へ?]参りました
+　聖地をけがす魔の軍勢の進行を食い止めるため、どうか力をお貸し下さい！
+銀竜：そうか。
+　お前が銀の鱗を・・・
+　だが、わしはエメラルドドラゴンではない。
+　我は銀竜。
+　お前の持っている銀の鱗を、作り上げし古龍になり。
+アトルシャン：では・・・！
+　エメラルドドラゴンはいったい！？
+銀竜：エメラルドドラゴンは、死んだ。
+アトルシャン：ええ！？
+銀竜：エメラルドグレイス。
+　我を含[む?]五匹の古龍が魂を削り、作り出した、龍族最後の[希望?]。
+　龍の子よ！
+　心に刻み込め。
+　銀の鱗、紫竜の水晶、黄金の牙、黒竜の爪、赤竜の角。
+　全てのエメラルドグレイスを揃いし時、エメラルドドラゴンはよみがえる。
+アトルシャン：ま、待って下さい！
+　魔王を倒すには、どうすれば良いのですか！？
+銀竜：エメラルドグレイスの前、魔族共[が物の数?]ではない！
+　我は[祈り?]続ける、試練に挑みし龍の子[?]。
+　[だが、そのご加護があらんことを?]
+
+== track 25 (scene 1D02 part 1) ==
+
+アトルシャン：く・・・！
+ホスロー：ダメだ！どこにも逃げられねぇ！
+サオシュヤント：気を付けろ！天井が崩れるぞ！
+タムリン：あっ！
+
+== track 26 (scene 1D02 part 2) ==
+
+アトルシャン：タムリン・・・
+アトルシャン：いったい、どうしたんだい？
+　どこか痛むの？
+タムリン：アトルシャン・・・
+アトルシャン：ん？
+タムリン：私は、魔軍が許せなかった。
+　[災難?]に苦しまれる人々、なんとかして救ってあげたいと思った。
+　でも、それだけが旅に出た理由じゃない。
+　イシュバーンに帰ってきた時から、知りたいと思っていた事があったの。
+　私は何者なのか。
+　どこで、どういう風にして生まれたのか。
+アトルシャン：あは、そんなこと、[今更言わなくたって?]・・・
+　だって、当然のものじゃないか？
+アトルシャン：えっ？
+タムリン：こんなことなら、知らなければよかった。
+　こんなに・・・苦しむことになるなら・・・
+アトルシャン：タムリン・・・
+タムリン：あの時、海のミコが教えてくれたのは・・・
+　テレポスタが、ホルスにしか使えないこと！
+　そして、私にそれが使えるであろうこと。
+　もう分かったでしょ？
+　私は・・・
+　私はホルスなのよ！
+アトルシャン：あ・・・
+タムリン：ホルスの血を引く彼女には、私が何者なのか、分かっていたのよ。
+アトルシャン：そんな・・・バカな・・・
+ナレーション：魔王は討ち果たした。
+　しかし、それは新たな敵ホルスとの戦いの始まりに過ぎなかった。
+　ホルス達が何を企むのか？
+　アヴェスタの秘められし力とは？
+　最終決戦の時が、刻々と近づこうとしていた。
+
+== track 27 (scene 1A02 part 1) ==
+
+オストラコン：ははははは・・・
+ホスロー：野郎！どこにいやがる！？
+アトルシャン：そこか・・・
+　オストラコン！
+オストラコン：ふふふふふ・・・
+　待っていたぞ・・・
+　アトルシャン！
+タムリン：何あれ！？
+ホスロー：あの野郎、悪魔に魂を売り渡した噂が、ほんとだ[とか?]！
+オストラコン：貴様に切り落とされたこの腕が夜ごとすすり泣くのだ。
+　貴様たちを、苦しい目[に合えって、?]殺せっとな。
+　くくくく・・・
+　見るがいい！
+　これが何だか分かるか！
+
+== track 28 (scene 1A02 part 2) ==
+
+ファルナ：ああ！ハスラム！
+アトルシャン：なんだって！？
+オストラコン：はははははは・・・
+　こいつを活かすも殺すも貴様たち次第というわけだ！
+？？？：くっ・・・！
+オストラコン：あはははははは！
+　苦しいか！
+　貴様たちにとって、仲間のこんな姿を見るのはもっとも耐えられぬ事だろう[が?]！
+アトルシャン：何が望みだ！
+オストラコン：貴様たちの命。
+　・・・と言いたいところだが、ここは一つ、貴様たちに魔王ガルシア様のために働いてもらうことにした。
+ホスロー：野郎！
+　どういうことだ！
+オストラコン：元よりガルシア様の目的は、エルバードなどという人間どものちっぽけな国にはない。
+　貴様たちは不思議に思った[ことはないのかな?]？
+　ドゥルグワント城で魔軍が[大勝?]して[以来?]、なぜエルバードをいつまでも攻め落とさずに[いたか?]。
+ファルナ：聞き捨てならないわね！
+　まるでその気になれば、いつでもエルバードを落とせたみたいじゃない！
+オストラコン：ばか！
+　当たり前[だ?]。
+　そんな事も分からないからむやみに兵士の命を浪費する。
+ファルナ：なんですって！？
+アトルシャン：ファルナ！
+　能書きはいい。
+　さっさと望みを言え！
+オストラコン：ふふ・・・
+　このイシュバーンに残る古代史の伝説は、貴様[???]が知っている。
+　その力の象徴であるアヴェスター、今もダードワの森[奥深く?]眠って[い?]。
+　そしてその秘密を、貴様たちが助け出したダードワの酋長だけが知っているの[さ?]。
+　アヴェスターを探し出して[こい?こう?]
+アトルシャン：ハスラムは？
+オストラコン：ははは・・・
+　ははははは・・・！
+アトルシャン：オストラコン！！
+オストラコン：アヴェスターと引き換えに、この黒水晶をくれてやる。
+　ミスラミフルの砦で[待つ?渡すの?]。
+　長く[は待たん??]ぞ！
+
+== track 29 (scene 2082 part 1) ==
+
+ハスラム：うわ！
+サオシュヤント：くっ！
+アトルシャン：待ち伏せか！
+タムリン：きゃあ！！
+ファルナ：あっ！
+タムリン：何するの！？
+　離して！
+アトルシャン：タムリン！！
+タムリン：くっ！
+ホルス兵士：あ・・・！？
+　この紋章は・・・
+ホルス兵士：誰か！
+　ティリダテス様をお呼びしてくれてくるんだ！！
+ファルナ：何[??? possibly muttering something very quietly here that blends with the background noise, AS IS YUMI TOUMA'S VERY UNFORTUNATE HABIT, but original pc game just has なに so probably not]？
+　どうしたって言うの？
+　兵士たちの様子がおかしい。
+ハスラム：何だって言うんだ？
+サオシュヤント：こいつら[も?]・・・
+ティリダテス：ようこそいっらしゃいました。
+　フィアル・ビム・ストラティ様。
+タムリン：フィアル・・・？
+　ストラティ・・・？
+　いったい・・・なんの事なの？
+　私は・・・
+ティリダテス：その腕の紋章が、[???]は証。
+　歓迎いたします。
+　ホルスの正当なる王位継承者よ。
+タムリン：えっ！？
+
+== track 30 (scene 2082 part 2) ==
+
+兵士Ａ：しかし、フィアル様生きてらっしゃったとは・・・
+兵士Ｂ：間もなく即位式が[行われる?]ことだろう。
+　フィアル様が王位に就かれれば、我らホルスも安泰。
+兵士Ａ：ティリダテス様もおっしゃられた、王家の復活と共に、ホルスは栄光の日々を取り戻すのだ。
+ファルナ：はぁ・・・
+　もうどれくらい経ったのかしら。
+ハスラム：さぁな。
+　こんな所に閉じ込められ[てちゃ?]・・・さっぱりわからねぇよ。
+サオシュヤント：怒りを抑えろ。
+　無駄に体力を消耗するだけだぞ。
+アトルシャン：くっ・・・
+ヴェンディダード：やめておけ！
+アトルシャン：あっ・・・
+　ヴェンディダード・・・？
+ヴェンディダード：このホルスの城塞は、龍族への呪いが最も強く影響[をしてる?]。
+　ここでドラゴンに化身すれば、いくばくもなくお前の体は朽ち果ててしまうことだろう。
+アトルシャン：しかし・・・どうすれば・・・？
+ヴェンディダード：我は[汝ら?]の来訪を、二千年の間待ち続けた。
+　信じるのだ。
+　汝の定めを。
+　そして、友の絆を。
+アトルシャン：タムリン・・・
+
+== scene_1882 (adpcm audio) ==
+
+; LOAD (01 @ B0)
+; 02 @ E6
+ファルナ：お父様！！
+; 03 @ 14D
+アトルシャン：あっ！？お父様だって！？
+; 04 @ 1EE
+タムリン：そんな・・・
+; 05 @ 2BC
+ファルナ：お父様、しっかりして！
+; 06 @ 364
+バギン：は・・・
+　ファルナ。
+; 07 @ 47B
+ファルナ：お父様・・・
+; 08 @ 567
+アトルシャン：タムリン・・・
+; 09 @ 699
+アトルシャン：くっ！
+; 0A @ 743
+ヤマン：ゴーメズ・・・許サナイ！
+; 0B @ 86C
+バギン：アトルシャンよ・・・本当に申し訳ない事をした。
+; 0C @ 9FD
+アトルシャン：そんな事はどうでもいい事です。
+; 0D @ AD9
+バギン：ぐぬ・・・！
+; 0E @ B24
+アトルシャン：もう、喋らないで下さい！
+; 0F @ BF3
+バギン：傷が[???]よ。
+　自分の体の事くらいは[???]
+; 10 @ D9D
+　だが、死の前にどうしても話しておかねばならぬ事は・・・ぐわぁ・・・！
+; 11 @ FE7
+ファルナ：お父様、いやよ。
+　死なないで！
+; 12 @ 10F9
+バギン：ファルナよ・・・
+　そう、あれからもう２０年にもなる。
+　あの頃わしは、魔導師として魔軍に与していた。
+; 13 @ 147E
+アトルシャン：あ・・・！
+; LOAD (14 @ 154C)
+; 15 @ 15AB
+バギン：まだ、エルバード軍の反撃が始まったばかりの頃じゃ。
+　わしは、激しい戦いの中で傷つき、戦場で倒れた。
+; 16 @ 19A2
+　その時、わしの命を救ってくれたのはフィトマじゃった。
+; 17 @ 1C30
+　フィトマは、ゴーメズの生贄になるはずだった。
+　赤子を連れていた。
+　その赤子は、ファルナ。お前[なろうじゃ??]。
+　フィトマこそ、お前の実の父親。
+; 18 @ 2126
+　わしは、命の恩人であるフィトマのため、魔獣ゴーメズの倒す決意をした。
+　そして力を求め、オヴィングストンの洞窟へ・・・ぐ・・・
+　あぁ・・・あとは、手紙[???]した通りじゃ。
+; 19 @ 26F5
+アトルシャン：では、この指輪は・・・
+; 1A @ 27DD
+バギン：[サイオウ?]。
+　ファルナの父親のものじゃ。
+; 1B @ 2976
+　わしを、起こしてくれ。
+; 1C @ 2C4C
+バギン：フィトマよ・・・
+　わしに力を貸してくれ。
+; LOAD (1D @ 2DF2)
+; 1E @ 2E58
+バギン：[incanting in fictional language]
+; 1F @ 31B6
+バギン：[あの? pc version says 我が]魔力はここにあり。
+　紫龍の宝珠[よ?]・・・
+　魔に立ち向かえし若者たちに、道を[縛り??]したまえ！
+; 20 @ 35EE
+ファルナ：あ・・・
+　いやー！！
+　死なないで！お父様！！
+　お父様ー！！
+
+== scene_1B82 (adpcm audio) ==
+
+1 @ A9
+[BLOCK 1 LOAD COMPLETE]
+2 @ 12A
+(sword sound effect)
+3 @ 187
+(sigh)
+4 @ 339
+ヤマン：あっ！
+5 @ 3AA
+(sound effect)
+6 @ 534
+ヤマン：アトルシャン！！
+7 @ 5B4
+(arrow fire)
+8 @ 624
+アトルシャン：え？
+9 @ 685
+(arrow sound effect)
+A @ 700
+(footstep)
+B @ 7DB
+(impact)
+C @ 87E
+ヤマン：ぐぁぅ！
+　あ・・・あぁ・・・
+D @ A0E
+[BLOCK 2 LOAD COMPLETE]
+E @ ADA
+(sound effect)
+F @ C41
+(sound effect)
+10 @ CB9
+(sound effect)
+11 @ CE9
+アトルシャン：ヤマン！！
+12 @ DB6
+カルシュワル：くそぉ、畜生め！
+13 @ E80
+(footsteps)
+14 @ ED3
+アトルシャン：ヤマン！しっかりしろ！
+15 @ FD2
+ヤマン：あ、あ、あぁ・・・
+　ア・・・アトルシャン・・・
+16 @ 1184
+アトルシャン：なんで、こんな・・・！？
+17 @ 1296
+ヤマン：コレモ、ダードワノ・・・掟・・・逆ラッタ・・・報イ。
+18 @ 157F
+アトルシャン：ば、ばか言うな！
+　そんな事・・・そんな事があってたまるものか！
+19 @ 1746
+ヤマン：デモ・・・俺・・・後悔シテナイ。
+　イシュバーンノタメ・・・
+　仲間ノタメ・・・
+　命・・・カケルコト・・・デキタ。
+1A @ 1B89
+アトルシャン：ヤマン・・・
+1B @ 1C47
+ヤマン：アトルシャン・・・
+　必ズ！魔王・・・倒ス。
+　約束。
+1C @ 1FD8
+アトルシャン：ヤマン・・・
+1D @ 211E
+　ヤマン！
+1E @ 2249
+　く・・・！
+1F @ 2309
+　ヤマーン！
+
+20 @ 24CA
+[BLOCK 3 LOAD COMPLETE]
+
+21 @ 2621
+サオシュヤント：定めに逆らい、生き。
+　定めに従い、死ぬ。
+　うらやましいやつだ。
+22 @ 2849
+アトルシャン：あなたは？
+23 @ 2949
+サオシュヤント：私の名はサオシュヤント。
+　オストラコンに奪われた弓を取り戻すため、旅を続けている。
+24 @ 2B0E
+アトルシャン：あなたが・・・！
+　あの風の英雄の名高い・・・？
+25 @ 2C44
+サオシュヤント：英雄などではない。
+　魔軍との戦いの結果に興味はない。
+　私はイシュバーンを捨てた。
+26 @ 2E47
+　だが、そうも[言って?]いられなくなった。
+　あの弓は我が師、仙神フシュルヌムより授かった貴重な品。
+　たとえ魔王と戦うことになろうとも、取り返さなればならない。
+27 @ 31CC
+カルシュワル：[飛んだ?]英雄もあったものだ[な?]。
+28 @ 32E9
+アトルシャン：サオシュヤント。
+　それは、我々に協力してもらえると、言う事なのですか？
+29 @ 3508
+サオシュヤント：[以外の一致?]を見るかぎりは、友に戦わせてもらうと思っている。
+2A @ 3655
+アトルシャン：そうですか。
+　分かりました。
+　それでは、お願いしましょう。
+2B @ 37CA
+カルシュワル：ふん。
+　勝手にしろ。
+2C @ 38F3
+サオシュヤント：ひいては、私から一つ提案があるのだが。
+2D @ 3A14
+アトルシャン：なんでしょう？
+2E @ 3AB9
+サオシュヤント：過去に[閉められし?]何かがある。
+　魔王の出現を現況とする、すべての災いをもたらした何かがな。
+　イシュバーンの秘密とは何か。
+2F @ 3D99
+　それを知りたいとは思わないか？
+30 @ 3E49
+アトルシャン：それは、もちろんですが・・・
+31 @ 3F42
+サオシュヤント：我が師、仙神フシュルヌムは、永遠とも思える時間をイシュバーンと共に生きてこられた。
+32 @ 40FB
+　もしもその気があるなら、師に会い、話を聞いてみることを勧める。
+33 @ 4243
+アトルシャン：ですが、どうすれば？
+34 @ 4339
+サオシュヤント：この北にある洞窟を抜ければ、ヘルマンド山の中腹にでられる。
+　師はそこに住んでおられる。
+
+35 @ 464D
+ナレーション：こうして、アトルシャン一行は、サオシュヤントを加えることになった。
+　仙神フシュルヌムを訪ねるべく、ヘルロードの洞窟に向かった。
+　しかし、アトルシャンはまだ知らない。
+　ヘルロードの洞窟が、魔物の巣窟になっている事を。
+　それを黙っていた、サオシュヤントという男の性格を。
+
+== scene 2202 (adpcm audio) ==
+
+1 @ 67
+2 @ 229
+アトルシャン：やったのか？
+3 @ 2C2
+タムリン：もうティリダテスの邪悪な思念は感じられないわ。
+4 @ 4B6
+タムリン：あっ・・・
+5 @ 758
+ハスラム：[心が?][???][仲間?]で[倒れていった??]、戦士たちの弔いも、これで終わったわけだな。
+6 @ 8E3
+ファルナ：私たちの戦いも・・・
+　あ、うぅ・・・
+7 @ B0C
+サオシュヤント：果たしてそうかな。
+8 @ B6B
+ファルナ：え？
+9 @ BF5
+サオシュヤント：我々にとっての本当の戦いは、これからなのではないか。
+A @ D95
+ハスラム：その通りだ。
+　まずはエルバードの復興。
+B @ EA1
+　そして、イシュバーンがほんとに聖地と[呼べられる?]相応しい時代を。
+　俺達の手で築き上げる[こと?]。
+C @ 109C
+　ことによったら、魔軍との戦いよりも厳しいかもしれないな。
+D @ 123C
+ファルナ：そ、そうね。
+　・・・そうだったわよね。
+E @ 154C
+タムリン：待って！
+　様子がおかしいわ！
+F @ 15FC
+アトルシャン：どうした！？タムリン。
+10 @ 16A6
+タムリン：死んだはずのザンディーグの体から、とてつもなく大きな力が・・・！
+　なんなの、これは？
+　どんどん膨れ上がってくるわ。
+11 @ 1943
+アトルシャン：なんだって！？
+　じゃあ、こいつはまだ・・・！
+12 @ 1A9A
+ヴェンディダード：時は来たれり！
+　アトルシャンよ。
+　エメラルドグレイスを[床に?]並べ、我をその中央に突き立てるのだ！
+
+13 @ 1C7E
+[block 1 load -- overlaps previous clip's playback!]
+
+14 @ 1EA0
+アトルシャン：ぐらぁ！！
+15 @ 1F6D
+16 @ 24A5
+17 @ 2555
+18 @ 2828
+サオシュヤント：これが・・・エメラルドドラゴンなのか・・・
+19 @ 2956
+エメラルドドラゴン：ザンディーグの死によって、アヴェスタの力がその行き場を失い、暴走を始めている。
+1A @ 2B17
+　もう間もなく、この城塞もろとも吹き飛ぶぞ。
+　さぁ、早く。
+　私の背に乗るのだ。
+1B @ 2CDC
+タムリン：そんな・・・
+　じゃあ、ホルスの町は・・・
+1C @ 2DD3
+エメラルドドラゴン：何者も、たとえ神であろうとも、その運命に逆らうことが出来ない。
+　暴走するアヴェスタの力は、もはや誰にも抑えることが出来ないの。
+1D @ 3086
+タムリン：私は、いったいどうすれば・・・
+1E @ 31CE
+　・・・アトルシャン？
+1F @ 3268
+アトルシャン：タムリン。
+　僕は運命なんてものは信じない。
+　だけど僕たちには、まだしなくてはならないことが残されていると思う。
+20 @ 34D6
+　僕や君を必要とする人たちが、このようにいる[かに?]、そして、死んでいた仲間たちのためにも、僕たちは生きなくちゃならないんだ。
+21 @ 378B
+[block 2 load?]
+22 @ 37F3
+ファルナ：そうよ、タムリン。
+　イシュバーンだけじゃない。
+　まだこの世界には、私たちの力を求めている人たちが、たくさんいるはずよ。
+23 @ 39FE
+アトルシャン：そう。
+　タムリン。
+24 @ 3A86
+サオシュヤント：飛び出すんだ。
+　エメラルドドラゴンと共に。
+25 @ 3BD1
+26 @ 3CAE
+27 @ 4182
+
+== scene 2382 (adpcm audio) ==
+
+01 @ 8C
+エメラルドドラゴン：聖地は、忌まわしき呪いより解き放たれ、長きに渡る龍族の悲願は達成された。
+02 @ 2B0
+　だが、イシュバーンを含め、この世界は人の時代を迎え。
+　我ら龍族はすでに、無用の存在となってしまった。
+03 @ 5B9
+　アトルシャンよ。
+　銀の鱗は我が肉体となり、すでに失われてしまったが、私の力でお前を本題の姿に戻してやることは出来る。
+04 @ 90A
+　私と共に、龍の土地ドラグリアへ帰ろう。
+05 @ A50
+　我ら龍族の新しい聖地を築[???]ために。
+06 @ BD2
+アトルシャン：エメラルドドラゴンよ。
+　僕は・・・
+07 @ D7B
+　僕は人間として、この地に留まると思います。
+08 @ E5B
+タムリン：あっ・・・！
+09 @ F72
+　アトルシャン・・・
+0A @ 104B
+アトルシャン：また角笛で呼ばれるのは、これよりだからね
+0B @ 113D
+　もう決して、君を一人にはさせないよ。
+0C @ 12DF
+タムリン：[あ?うん?]・・・！
+
+0D @ 13EB
+[block load]
+
+0E @ 14D2
+ハスラム：さてと、俺はエルバードに帰って、ナンパでもするかな。
+0F @ 1657
+ファルナ：うっ・・・
+　それじゃあ、あたしは・・・
+10 @ 17A0
+アトルシャン：ハスラムのお目付け役だろ？
+11 @ 1891
+ファルナ：あ、あのねぇ・・・
+　なんなのよ、それって！
+12 @ 19DC
+[GRATUITOUS LAUGHTER]
+13 @ 1BD2
+サオシュヤント：アトルシャン、タムリン。
+　二人とも、あてはないんだろう。
+　だったら、私と一緒にしばらく旅に出てみないか。
+14 @ 1E31
+アトルシャン：それはいいですね。
+　どうだい、タムリン？
+15 @ 1F3F
+タムリン：どうせやだって言っても、連れて行くんでしょ。
+16 @ 2072
+アトルシャン：まぁね
+
+17 @ 21CE
+(switch to CD track 31)
+
+エメラルドドラゴン：若者よ。
+　お前たちは気づいていないかもしれない。
+　若いということは、それだけで[とうと?]いいものなのだ。
+　自分の信じた道をゆくがいい。
+　たとえ、それが過ちであろうとも、恐れるな。
+　それが、若者の証。
+　そう。
+　お前たちの旅は、始まったばかりなのだ。
+　人生という、[はかなく?]も美しい姿に、その身を変えて。
+
+== scene 2482 (adpcm audio) ==
+01 @ 56
+アトルシャン：ひゃあ！！
+02 @ D6
+オストラコン：ぐぁ！
+03 @ 177
+オストラコン：貴様ら、いったい・・・！？
+04 @ 24C
+アトルシャン：オストラコン！覚悟！！
+05 @ 2F1
+オストラコン：ぐぬ！おのれ・・・！
+06 @ 3B8
+エルム：オストラコン様、ここはわたくしに任せ、お逃げ下さい。
+07 @ 4DF
+オストラコン：エルムか・・・
+08 @ 542
+エルム：さぁ、早く
+
+== scene 2502 (adpcm audio) ==
+
+01 @ 70
+オストラコン：それでは、 こいつをくれてやろう！
+02 @ 193
+03 @ 2F1
+ファルナ：ああ！
+04 @ 3F7
+オストラコン：はははは、はははは・・・！
+05 @ 556
+アトルシャン：オストラコン・・・貴様ー！
+06 @ 67A
+オストラコン：さぁ、かかってこい。
+　相手をしてやろう。
+
+
+
+オストラコン：ばか・・・
+　右腕だけでは足りぬと言うか・・・
+
+オストラコン：ならば・・・
+　魔将アークデーモンよ！
+　これの全てをくれてやる。
+　こいつら全員・・・道連れにする力を与えよう！
+
+カルシュワル：ぐぁッ！！
+
+アトルシャン：カルシュワル！！
+
+オストラコン：チ・・・
+　人間風情が・・・
+　一気に殺せた。
+　[手間をかけさせおって?]。
+　
+オストラコン：ガルシア様は、魔界の王
+　俺など、足元にも・・・
+　及ばぬ魔力を許しておられる！
+　
+オストラコン：貴様たちが・・・束になってかかっても・・・傷一つ[つけられぬ?]存在で・・・
+
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_012:
+;
+	chkflg	f_ハスラムとファルナ仲間
+	ivjpt	??_013
+	ivjp	??_014
+??_013:
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	10
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_014:
+;
+	chkflg	f_滅フラワルド館門番
+	ivjpf	??_015
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	11
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_015:
+;
+	chkflg	f_バルソムの昔話聞く
+	ivjpt	??_016
+	ivjp	??_017
+??_016:
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	12
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_017:
+;
+	chkflg	f_ゴーレム倒す
+	ivjpt	??_018
+	ivjp	??_019
+??_018:
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	13
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_019:
+;
+	chkflg	f_マジュ扉１
+	ivjpf	??_020
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	14
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_020:
+;
+	chkflg	f_マジュレス突入
+	ivjpf	??_021
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	15
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_021:
+;
+	chkflg	f_封印石
+	ivjpf	??_022
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	16
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_022:
+;
+	chkflg	f_階段発見
+	ivjpf	??_023
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	17
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_023:
+;
+	chkflg	f_バルソム合流
+	ivjpt	??_024
+	ivjp	??_025
+??_024:
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	18
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_025:
+;
+	chkflg	f_タムリン仲間
+	ivjpf	??_026
+;
+	sendobj	1,m_出現２
+;
+	window_open_face	上
+;
+	ivmes	19
+;
+	window_close_sys	
+;
+	sendobj	1,m_消滅２
+;
+	ivjp	sodan_finish
+??_026:
+;
+	chkflg	f_神殿跡会話
+	ivjpf	??_027
+;
+	sen
+
+
+
+
+and more in e.g. map18:
+
+42,221,cre05_obj,固定,下
+;
+	map_alter	42,216,394
+;
+	map_alter	44,216,395
+;
+	map_write	
+	ivbrk
+;話す
+扉２_話す:
+;
+	map_alter	42,216,410
+;
+	map_alter	44,216,411
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	8,上,2,4
+;
+	twait	2
+;
+	walk_spd	8,右,4,4
+;
+	sendobj	8,m_消滅
+;
+	setflg	f_マジュ扉２
+;
+	sendobj	19,m_出現
+	ivbrk
+;消滅
+扉２_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉３ -----------------
+扉３:
+	db	m_出現
+	dw	扉３_出現
+	db	m_話す
+	dw	扉３_話す
+	db	m_消滅
+	dw	扉３_消滅
+	db	$0
+;出現
+扉３_出現:
+;
+	chkflg	f_マジュ扉３
+	ivjpf	??_032
+;
+	ivbrk
+??_032:
+;
+	human	82,221,cre05_obj,固定,下
+;
+	map_alter	82,216,394
+;
+	map_alter	84,216,395
+;
+	map_write	
+	ivbrk
+;話す
+扉３_話す:
+;
+	map_alter	82,216,410
+;
+	map_alter	84,216,411
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	9,上,2,4
+;
+	twait	2
+;
+	walk_spd	9,右,4,4
+;
+	sendobj	9,m_消滅
+;
+	setflg	f_マジュ扉３
+;
+	sendobj	20,m_出現
+	ivbrk
+;消滅
+扉３_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉４ -----------------
+扉４:
+	db	m_出現
+	dw	扉４_出現
+	db	m_話す
+	dw	扉４_話す
+	db	m_消滅
+	dw	扉４_消滅
+	db	$0
+;出現
+扉４_出現:
+;
+	chkflg	f_マジュ扉４
+	ivjpf	??_033
+;
+	ivbrk
+??_033:
+;
+	human	42,205,cre05_obj,固定,下
+;
+	map_alter	42,200,394
+;
+	map_alter	44,200,395
+;
+	map_write	
+	ivbrk
+;話す
+扉４_話す:
+;
+	map_alter	42,200,410
+;
+	map_alter	44,200,411
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	10,上,2,4
+;
+	twait	2
+;
+	walk_spd	10,右,4,4
+;
+	sendobj	10,m_消滅
+;
+	setflg	f_マジュ扉４
+;
+	chkflg	f_マジュ扉５
+	ivjpf	??_034
+;
+	ivbrk
+??_034:
+;
+	sendobj	23,m_出現
+;
+	sendobj	24,m_出現
+	ivbrk
+;消滅
+扉４_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉５ -----------------
+扉５:
+	db	m_出現
+	dw	扉５_出現
+	db	m_話す
+	dw	扉５_話す
+	db	m_消滅
+	dw	扉５_消滅
+	db	$0
+;出現
+扉５_出現:
+;
+	chkflg	f_マジュ扉５
+	ivjpf	??_035
+;
+	ivbrk
+??_035:
+;
+	human	82,205,cre05_obj,固定,下
+;
+	map_alter	82,200,394
+;
+	map_alter	84,200,395
+;
+	map_write	
+	ivbrk
+;話す
+扉５_話す:
+;
+	map_alter	82,200,410
+;
+	map_alter	84,200,411
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	11,上,2,4
+;
+	twait	2
+;
+	walk_spd	11,右,4,4
+;
+	sendobj	11,m_消滅
+;
+	setflg	f_マジュ扉５
+;
+	chkflg	f_マジュ扉４
+	ivjpf	??_036
+;
+	ivbrk
+??_036:
+;
+	sendobj	23,m_出現
+;
+	sendobj	24,m_出現
+	ivbrk
+;消滅
+扉５_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉６ -----------------
+扉６:
+	db	m_出現
+	dw	扉６_出現
+	db	m_話す
+	dw	扉６_話す
+	db	m_消滅
+	dw	扉６_消滅
+	db	$0
+;出現
+扉６_出現:
+;
+	chkflg	f_マジュ扉６
+	ivjpf	??_037
+;
+	ivbrk
+??_037:
+;
+	human	62,205,cre05_obj,固定,下
+;
+	map_alter	62,200,394
+;
+	map_alter	64,200,395
+;
+	map_write	
+	ivbrk
+;話す
+扉６_話す:
+;
+	map_alter	62,200,410
+;
+	map_alter	64,200,411
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	12,上,2,4
+;
+	twait	2
+;
+	walk_spd	12,右,4,4
+;
+	sendobj	12,m_消滅
+;
+	setflg	f_マジュ扉６
+;
+	sendobj	21,m_出現
+;
+	sendobj	22,m_出現
+	ivbrk
+;消滅
+扉６_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉７ -----------------
+扉７:
+	db	m_出現
+	dw	扉７_出現
+	db	m_話す
+	dw	扉７_話す
+	db	m_消滅
+	dw	扉７_消滅
+	db	$0
+;出現
+扉７_出現:
+;
+	chkflg	f_マジュ扉７
+	ivjpf	??_038
+;
+	ivbrk
+??_038:
+;
+	human	24,137,cre05_obj,固定,下
+;
+	map_alter	24,132,394
+;
+	map_alter	26,132,395
+;
+	map_write	
+	ivbrk
+;話す
+扉７_話す:
+;
+	map_alter	24,132,410
+;
+	map_alter	26,132,411
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	13,上,2,4
+;
+	twait	2
+;
+	walk_spd	13,右,4,4
+;
+	sendobj	13,m_消滅
+;
+	setflg	f_マジュ扉７
+	ivbrk
+;消滅
+扉７_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉８ -----------------
+扉８:
+	db	m_出現
+	dw	扉８_出現
+	db	m_話す
+	dw	扉８_話す
+	db	m_消滅
+	dw	扉８_消滅
+	db	$0
+;出現
+扉８_出現:
+;
+	chkflg	f_マジュ扉８
+	ivjpf	??_039
+;
+	ivbrk
+??_039:
+;
+	human	78,137,cre01_obj,固定,下
+;
+	map_alter	78,132,386
+;
+	map_alter	80,132,387
+;
+	map_write	
+	ivbrk
+;話す
+扉８_話す:
+;
+	map_alter	78,132,402
+;
+	map_alter	80,132,403
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	14,上,2,4
+;
+	twait	2
+;
+	walk_spd	14,右,4,4
+;
+	sendobj	14,m_消滅
+;
+	setflg	f_マジュ扉８
+;
+	sendobj	25,m_出現
+;
+	sendobj	26,m_出現
+	ivbrk
+;消滅
+扉８_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉９ -----------------
+扉９:
+	db	m_出現
+	dw	扉９_出現
+	db	m_話す
+	dw	扉９_話す
+	db	m_消滅
+	dw	扉９_消滅
+	db	$0
+;出現
+扉９_出現:
+;
+	chkflg	f_マジュ扉９
+	ivjpf	??_040
+;
+	ivbrk
+??_040:
+;
+	human	46,105,cre01_obj,固定,下
+;
+	map_alter	46,100,386
+;
+	map_alter	48,100,387
+;
+	map_write	
+	ivbrk
+;話す
+扉９_話す:
+;
+	map_alter	46,100,402
+;
+	map_alter	48,100,403
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	15,上,2,4
+;
+	twait	2
+;
+	walk_spd	15,右,4,4
+;
+	sendobj	15,m_消滅
+;
+	setflg	f_マジュ扉９
+	ivbrk
+;消滅
+扉９_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉１０ -----------------
+扉１０:
+	db	m_出現
+	dw	扉１０_出現
+	db	m_話す
+	dw	扉１０_話す
+	db	m_消滅
+	dw	扉１０_消滅
+	db	$0
+;出現
+扉１０_出現:
+;
+	chkflg	f_マジュ扉10
+	ivjpf	??_041
+;
+	ivbrk
+??_041:
+;
+	human	108,61,cre05_obj,固定,下
+;
+	map_alter	108,56,394
+;
+	map_alter	110,56,395
+;
+	map_write	
+	ivbrk
+;話す
+扉１０_話す:
+;
+	map_alter	108,56,410
+;
+	map_alter	110,56,411
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	16,上,2,4
+;
+	twait	2
+;
+	walk_spd	16,右,4,4
+;
+	sendobj	16,m_消滅
+;
+	setflg	f_マジュ扉10
+;
+	sendobj	27,m_出現
+	ivbrk
+;消滅
+扉１０_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉１１ -----------------
+扉１１:
+	db	m_出現
+	dw	扉１１_出現
+	db	m_話す
+	dw	扉１１_話す
+	db	m_消滅
+	dw	扉１１_消滅
+	db	$0
+;出現
+扉１１_出現:
+;
+	chkflg	f_マジュ扉11
+	ivjpf	??_042
+;
+	ivbrk
+??_042:
+;
+	human	62,67,cre05_obj,固定,下
+;
+	map_alter	62,62,394
+;
+	map_alter	64,62,395
+;
+	map_write	
+	ivbrk
+;話す
+扉１１_話す:
+;
+	map_alter	62,62,410
+;
+	map_alter	64,62,411
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	17,上,2,4
+;
+	twait	2
+;
+	walk_spd	17,右,4,4
+;
+	sendobj	17,m_消滅
+;
+	setflg	f_マジュ扉11
+	ivbrk
+;消滅
+扉１１_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 扉１２ -----------------
+扉１２:
+	db	m_出現
+	dw	扉１２_出現
+	db	m_話す
+	dw	扉１２_話す
+	db	m_消滅
+	dw	扉１２_消滅
+	db	$0
+;出現
+扉１２_出現:
+;
+	chkflg	f_マジュ扉12
+	ivjpf	??_043
+;
+	ivbrk
+??_043:
+;
+	human	62,47,cre01_obj,固定,下
+;
+	map_alter	62,42,386
+;
+	map_alter	64,42,387
+;
+	map_write	
+	ivbrk
+;話す
+扉１２_話す:
+;
+	map_alter	62,42,402
+;
+	map_alter	64,42,403
+;
+	map_write	
+;
+	twait	4
+;
+	psg_play	ef_stone_psg
+;
+	walk_spd	18,上,2,4
+;
+	twait	2
+;
+	walk_spd	18,右,4,4
+;
+	sendobj	18,m_消滅
+;
+	setflg	f_マジュ扉12
+	ivbrk
+;消滅
+扉１２_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 宝箱１ -----------------
+宝箱１:
+	db	m_出現
+	dw	宝箱１_出現
+	db	m_話す
+	dw	宝箱１_話す
+	db	m_消滅
+	dw	宝箱１_消滅
+	db	$0
+;出現
+宝箱１_出現:
+;
+	chkflg	f_マジュ扉２
+	ivjpf	??_044
+;
+	human	22,235,cr813_obj,固定,下
+;
+	chkflg	f_T_マジュレス１
+	ivjpf	??_045
+;
+	set_spn	OWN,1
+??_045:
+??_044:
+	ivbrk
+;話す
+宝箱１_話す:
+;
+	chkflg	f_T_マジュレス１
+	ivjpf	??_046
+;
+	ivbrk
+??_046:
+;
+	psg_play	m_15_psg
+;
+	set_spn	OWN,1
+;
+	window_open	8,8,16,3
+;
+	ivmes	17
+;
+	window_close	
+;
+	ivpshc	60
+	ivstow	cost
+	ivexpend
+;
+	add_cost	
+;
+	setflg	f_T_マジュレス１
+	ivbrk
+;消滅
+宝箱１_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 宝箱２ -----------------
+宝箱２:
+	db	m_出現
+	dw	宝箱２_出現
+	db	m_話す
+	dw	宝箱２_話す
+	db	m_消滅
+	dw	宝箱２_消滅
+	db	$0
+;出現
+宝箱２_出現:
+;
+	chkflg	f_マジュ扉３
+	ivjpf	??_047
+;
+	human	104,235,cr813_obj,固定,下
+;
+	chkflg	f_T_マジュレス２
+	ivjpf	??_048
+;
+	set_spn	OWN,1
+??_048:
+??_047:
+	ivbrk
+;話す
+宝箱２_話す:
+;
+	chkflg	f_T_マジュレス２
+	ivjpf	??_049
+;
+	ivbrk
+??_049:
+;
+	psg_play	m_15_psg
+;
+	set_spn	OWN,1
+;
+	window_open	8,8,16,3
+;
+	ivmes	18
+;
+	window_close	
+;
+	ivpshc	80
+	ivstow	cost
+	ivexpend
+;
+	add_cost	
+;
+	setflg	f_T_マジュレス２
+	ivbrk
+;消滅
+宝箱２_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 宝箱３ -----------------
+宝箱３:
+	db	m_出現
+	dw	宝箱３_出現
+	db	m_話す
+	dw	宝箱３_話す
+	db	m_消滅
+	dw	宝箱３_消滅
+	db	$0
+;出現
+宝箱３_出現:
+;
+	chkflg	f_マジュ扉６
+	ivjpf	??_050
+;
+	human	58,161,cr813_obj,固定,下
+;
+	chkflg	f_T_マジュレス３
+	ivjpf	??_051
+;
+	set_spn	OWN,1
+??_051:
+??_050:
+	ivbrk
+;話す
+宝箱３_話す:
+;
+	chkflg	f_T_マジュレス３
+	ivjpf	??_052
+;
+	ivbrk
+??_052:
+;
+	psg_play	m_15_psg
+;
+	set_spn	OWN,1
+;
+	ivpshc	89
+	ivstob	ivwk7_l
+	ivexpend
+;
+	ivpshc	0
+	ivstob	ivwk7_h
+	ivexpend
+;
+	sendmes2	あげる,m_実行
+	ivpshr
+	ivjpt	??_053
+;
+	psg_play	ef_wdor1_psg
+;
+	set_spn	OWN,0
+	ivjpr	??_054
+??_053:
+;
+	setflg	f_T_マジュレス３
+??_054:
+	ivbrk
+;消滅
+宝箱３_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 宝箱４ -----------------
+宝箱４:
+	db	m_出現
+	dw	宝箱４_出現
+	db	m_話す
+	dw	宝箱４_話す
+	db	m_消滅
+	dw	宝箱４_消滅
+	db	$0
+;出現
+宝箱４_出現:
+;
+	chkflg	f_マジュ扉６
+	ivjpf	??_055
+;
+	human	68,161,cr813_obj,固定,下
+;
+	chkflg	f_T_マジュレス４
+	ivjpf	??_056
+;
+	set_spn	OWN,1
+??_056:
+??_055:
+	ivbrk
+;話す
+宝箱４_話す:
+;
+	chkflg	f_T_マジュレス４
+	ivjpf	??_057
+;
+	ivbrk
+??_057:
+;
+	bgmpsg	ef_bgm7_psg
+;
+	set_spn	OWN,1
+;
+	window_open	6,8,20,3
+;
+	ivmes	19
+;
+	twait	35
+;
+	kwait	
+;
+	window_close	
+;
+	bgm_pop	
+;
+	setflg	f_エルバードの地図
+;
+	setflg	f_T_マジュレス４
+	ivbrk
+;消滅
+宝箱４_消滅:
+;
+	human_kill	
+	ivbrk
+;--------------------- 宝箱５ -----------------
+宝箱５:
+	db	m_出現
+	dw	宝箱５_出現
+	db	m_話す
+	dw	宝箱５_話す
+	db	m_消滅
+	dw	宝箱５_消滅
+	db	$0
+;出現
+宝箱５_出現:
+;
+	chkflg	f_マジュ扉４
+	chkflg	f_マジュ扉５
+	ivlor
+	ivjpf	??_058
+;
+	human	66,123,cr813_obj,固定,下
+;
+	chkflg	f_T_マジュレス５
+	ivjpf	??_059
+;
+	set_spn	OWN,1
+??_059:
+??_058:
+	ivbrk
+;話す
+宝箱５_話す:
+;
+	chkflg	f_T_マジュレス５
+	ivjpf	??_060
+;
+	ivbrk
+??_06
+

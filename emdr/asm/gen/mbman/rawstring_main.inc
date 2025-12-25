@@ -1,0 +1,14 @@
+.define auto_rawstringMainBank metabank_mbman_main
+.define auto_rawstringMainBankName "mbman_main"
+.define auto_pushToPrintingStack $597B
+.define auto_pushToPrintingStack_end $5985
+.define auto_popFromPrintingStack $5985
+.define auto_popFromPrintingStack_end $5990
+.define auto_zp_printingStackPos $62
+.define auto_pushCurrentTextState $592F
+.define auto_pushCurrentTextState_end $5949
+.define auto_popPrevTextState $5949
+.define auto_popPrevTextState_end $5963
+.define auto_numPushedTextStates $2932
+.define auto_outputLeadingDigitsAsSpace $55F5
+.define auto_outputLeadingDigitsAsSpace_end $561F

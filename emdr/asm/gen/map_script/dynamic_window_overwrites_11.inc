@@ -1,0 +1,10 @@
+  overwriteMapDynamicBox activeMapScriptMetabank,$2A04
+  overwriteMapDynamicBox activeMapScriptMetabank,$2A59
+  overwriteMapDynamicBox activeMapScriptMetabank,$2BEF
+  overwriteMapDynamicBox activeMapScriptMetabank,$2D24
+  overwriteMapDynamicBox activeMapScriptMetabank,$4124
+  overwriteMapDynamicBox activeMapScriptMetabank,$4286
+  overwriteMapDynamicBox activeMapScriptMetabank,$429B
+  overwriteMapDynamicBox activeMapScriptMetabank,$4976
+  overwriteMapDynamicBox activeMapScriptMetabank,$4A15
+  overwriteMapDynamicBox activeMapScriptMetabank,$4A2A

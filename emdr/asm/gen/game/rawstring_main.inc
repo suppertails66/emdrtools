@@ -1,0 +1,14 @@
+.define auto_rawstringMainBank metabank_game_main
+.define auto_rawstringMainBankName "game_main"
+.define auto_pushToPrintingStack $456D
+.define auto_pushToPrintingStack_end $4577
+.define auto_popFromPrintingStack $4577
+.define auto_popFromPrintingStack_end $4582
+.define auto_zp_printingStackPos $8C
+.define auto_pushCurrentTextState $5122
+.define auto_pushCurrentTextState_end $513C
+.define auto_popPrevTextState $513C
+.define auto_popPrevTextState_end $5156
+.define auto_numPushedTextStates $2B56
+.define auto_outputLeadingDigitsAsSpace $51CE
+.define auto_outputLeadingDigitsAsSpace_end $51F8

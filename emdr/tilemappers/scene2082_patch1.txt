@@ -1,0 +1,23 @@
+#******************************************************************************
+# scene2082_patch1 tilemap generator
+#******************************************************************************
+
+[Properties]
+palette=out/rsrc_raw/pal/scene2082_patch1_base.pal
+#freepalettes=2/1-15 3/1-15 4/1-15 5/1-15
+dest=out/grp/scene2082_patch1.bin
+paldest=out/rsrc_raw/pal/scene2082_patch1_generated.pal
+loadAddr=0x520
+#minTiles=0x185
+maxTiles=0x200
+#blacklist=360-363
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/scene2082_patch1.png
+dest=out/maps/scene2082_patch1.bin
+#transparency=0
+

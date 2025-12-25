@@ -1,0 +1,661 @@
+.define metabank_boot $0
+  .define metabank_boot_loadAddr $3000
+  .define metabank_boot_size $1800
+.define metabank_game_staticarea_start $1
+.define metabank_game_main $1
+  .define metabank_game_main_loadAddr $4000
+  .define metabank_game_main_size $2000
+.define metabank_game_farcallarea_start $2
+.define metabank_game_bank69 $2
+  .define metabank_game_bank69_loadAddr $6000
+  .define metabank_game_bank69_size $2000
+.define metabank_game_bank6A $3
+  .define metabank_game_bank6A_loadAddr $6000
+  .define metabank_game_bank6A_size $2000
+.define metabank_game_bank6B $4
+  .define metabank_game_bank6B_loadAddr $6000
+  .define metabank_game_bank6B_size $2000
+.define metabank_game_bank6C $5
+  .define metabank_game_bank6C_loadAddr $6000
+  .define metabank_game_bank6C_size $2000
+.define metabank_game_bank6D $6
+  .define metabank_game_bank6D_loadAddr $6000
+  .define metabank_game_bank6D_size $2000
+.define metabank_game_bank6E $7
+  .define metabank_game_bank6E_loadAddr $6000
+  .define metabank_game_bank6E_size $2000
+.define metabank_game_bank6F $8
+  .define metabank_game_bank6F_loadAddr $6000
+  .define metabank_game_bank6F_size $2000
+.define metabank_game_bank70 $9
+  .define metabank_game_bank70_loadAddr $6000
+  .define metabank_game_bank70_size $2000
+.define metabank_game_bank71 $A
+  .define metabank_game_bank71_loadAddr $6000
+  .define metabank_game_bank71_size $2000
+.define metabank_game_farcallarea_end $B
+.define metabank_game_staticarea_end $B
+.define metabank_game_bank72 $B
+  .define metabank_game_bank72_loadAddr $6000
+  .define metabank_game_bank72_size $2000
+.define metabank_game_bank73 $C
+  .define metabank_game_bank73_loadAddr $6000
+  .define metabank_game_bank73_size $2000
+.define metabank_game_bank6D_subarea $D
+  .define metabank_game_bank6D_subarea_loadAddr $9A00
+  .define metabank_game_bank6D_subarea_size $600
+.define metabank_mbman_main $E
+  .define metabank_mbman_main_loadAddr $4000
+  .define metabank_mbman_main_size $2000
+.define metabank_mbman_farcallarea_start $F
+.define metabank_mbman_bank69 $F
+  .define metabank_mbman_bank69_loadAddr $6000
+  .define metabank_mbman_bank69_size $2000
+.define metabank_mbman_bank6A $10
+  .define metabank_mbman_bank6A_loadAddr $6000
+  .define metabank_mbman_bank6A_size $2000
+.define metabank_mbman_bank6B $11
+  .define metabank_mbman_bank6B_loadAddr $6000
+  .define metabank_mbman_bank6B_size $2000
+.define metabank_mbman_bank6C $12
+  .define metabank_mbman_bank6C_loadAddr $6000
+  .define metabank_mbman_bank6C_size $2000
+.define metabank_mbman_bank6D $13
+  .define metabank_mbman_bank6D_loadAddr $6000
+  .define metabank_mbman_bank6D_size $2000
+.define metabank_mbman_bank6E $14
+  .define metabank_mbman_bank6E_loadAddr $6000
+  .define metabank_mbman_bank6E_size $800
+.define metabank_mbman_farcallarea_end $15
+.define metabank_error_main $15
+  .define metabank_error_main_loadAddr $4000
+  .define metabank_error_main_size $2000
+.define metabank_error_farcallarea_start $16
+.define metabank_error_bank69 $16
+  .define metabank_error_bank69_loadAddr $6000
+  .define metabank_error_bank69_size $2000
+.define metabank_error_bank6A $17
+  .define metabank_error_bank6A_loadAddr $6000
+  .define metabank_error_bank6A_size $2000
+.define metabank_error_bank6B $18
+  .define metabank_error_bank6B_loadAddr $6000
+  .define metabank_error_bank6B_size $2000
+.define metabank_error_farcallarea_end $19
+.define metabank_shoot_main $19
+  .define metabank_shoot_main_loadAddr $4000
+  .define metabank_shoot_main_size $2000
+.define metabank_shoot_bank69 $1A
+  .define metabank_shoot_bank69_loadAddr $6000
+  .define metabank_shoot_bank69_size $2000
+.define metabank_shoot_bank7E $1B
+  .define metabank_shoot_bank7E_loadAddr $8000
+  .define metabank_shoot_bank7E_size $2000
+.define metabank_slot_main $1C
+  .define metabank_slot_main_loadAddr $4000
+  .define metabank_slot_main_size $4000
+.define metabank_slot_bank69 $1D
+  .define metabank_slot_bank69_loadAddr $6000
+  .define metabank_slot_bank69_size $2000
+.define metabank_slot_bank7E $1E
+  .define metabank_slot_bank7E_loadAddr $8000
+  .define metabank_slot_bank7E_size $2000
+.define metabank_scene_1002_main $1F
+  .define metabank_scene_1002_main_loadAddr $4000
+  .define metabank_scene_1002_main_size $4000
+.define metabank_scene_1002_bank7E $20
+  .define metabank_scene_1002_bank7E_loadAddr $8000
+  .define metabank_scene_1002_bank7E_size $2000
+.define metabank_scene_1002_extra $21
+  .define metabank_scene_1002_extra_loadAddr $E800
+  .define metabank_scene_1002_extra_size $17F0
+.define metabank_scene_1002_rsrc1a $22
+  .define metabank_scene_1002_rsrc1a_loadAddr $0
+  .define metabank_scene_1002_rsrc1a_size $10000
+.define metabank_scene_1002_rsrc1b $23
+  .define metabank_scene_1002_rsrc1b_loadAddr $0
+  .define metabank_scene_1002_rsrc1b_size $10000
+.define metabank_scene_1002_rsrc1c $24
+  .define metabank_scene_1002_rsrc1c_loadAddr $0
+  .define metabank_scene_1002_rsrc1c_size $10000
+.define metabank_scene_1002_rsrc1d $25
+  .define metabank_scene_1002_rsrc1d_loadAddr $0
+  .define metabank_scene_1002_rsrc1d_size $10000
+.define metabank_scene_1002_rsrc2a $26
+  .define metabank_scene_1002_rsrc2a_loadAddr $0
+  .define metabank_scene_1002_rsrc2a_size $10000
+.define metabank_scene_1002_rsrc2b $27
+  .define metabank_scene_1002_rsrc2b_loadAddr $0
+  .define metabank_scene_1002_rsrc2b_size $10000
+.define metabank_scene_1002_rsrc2c $28
+  .define metabank_scene_1002_rsrc2c_loadAddr $0
+  .define metabank_scene_1002_rsrc2c_size $10000
+.define metabank_scene_1002_rsrc2d $29
+  .define metabank_scene_1002_rsrc2d_loadAddr $0
+  .define metabank_scene_1002_rsrc2d_size $10000
+.define metabank_scene_1182_main $2A
+  .define metabank_scene_1182_main_loadAddr $4000
+  .define metabank_scene_1182_main_size $4000
+.define metabank_scene_1182_bank7E $2B
+  .define metabank_scene_1182_bank7E_loadAddr $8000
+  .define metabank_scene_1182_bank7E_size $2000
+.define metabank_scene_1182_extra $2C
+  .define metabank_scene_1182_extra_loadAddr $E800
+  .define metabank_scene_1182_extra_size $17F0
+.define metabank_scene_1182_rsrc1a $2D
+  .define metabank_scene_1182_rsrc1a_loadAddr $0
+  .define metabank_scene_1182_rsrc1a_size $10000
+.define metabank_scene_1182_rsrc1b $2E
+  .define metabank_scene_1182_rsrc1b_loadAddr $0
+  .define metabank_scene_1182_rsrc1b_size $10000
+.define metabank_scene_1182_rsrc1c $2F
+  .define metabank_scene_1182_rsrc1c_loadAddr $0
+  .define metabank_scene_1182_rsrc1c_size $10000
+.define metabank_scene_1182_rsrc1d $30
+  .define metabank_scene_1182_rsrc1d_loadAddr $0
+  .define metabank_scene_1182_rsrc1d_size $10000
+.define metabank_scene_1282_main $31
+  .define metabank_scene_1282_main_loadAddr $4000
+  .define metabank_scene_1282_main_size $4000
+.define metabank_scene_1282_bank7E $32
+  .define metabank_scene_1282_bank7E_loadAddr $8000
+  .define metabank_scene_1282_bank7E_size $2000
+.define metabank_scene_1282_extra $33
+  .define metabank_scene_1282_extra_loadAddr $E800
+  .define metabank_scene_1282_extra_size $17F0
+.define metabank_scene_1282_rsrc1a $34
+  .define metabank_scene_1282_rsrc1a_loadAddr $0
+  .define metabank_scene_1282_rsrc1a_size $10000
+.define metabank_scene_1282_rsrc1b $35
+  .define metabank_scene_1282_rsrc1b_loadAddr $0
+  .define metabank_scene_1282_rsrc1b_size $10000
+.define metabank_scene_1282_rsrc1c $36
+  .define metabank_scene_1282_rsrc1c_loadAddr $0
+  .define metabank_scene_1282_rsrc1c_size $10000
+.define metabank_scene_1282_rsrc1d $37
+  .define metabank_scene_1282_rsrc1d_loadAddr $0
+  .define metabank_scene_1282_rsrc1d_size $10000
+.define metabank_scene_1382_main $38
+  .define metabank_scene_1382_main_loadAddr $4000
+  .define metabank_scene_1382_main_size $4000
+.define metabank_scene_1382_bank7E $39
+  .define metabank_scene_1382_bank7E_loadAddr $8000
+  .define metabank_scene_1382_bank7E_size $2000
+.define metabank_scene_1382_extra $3A
+  .define metabank_scene_1382_extra_loadAddr $E800
+  .define metabank_scene_1382_extra_size $17F0
+.define metabank_scene_1382_rsrc0a $3B
+  .define metabank_scene_1382_rsrc0a_loadAddr $0
+  .define metabank_scene_1382_rsrc0a_size $10000
+.define metabank_scene_1382_rsrc0b $3C
+  .define metabank_scene_1382_rsrc0b_loadAddr $0
+  .define metabank_scene_1382_rsrc0b_size $10000
+.define metabank_scene_1382_rsrc0c $3D
+  .define metabank_scene_1382_rsrc0c_loadAddr $0
+  .define metabank_scene_1382_rsrc0c_size $8000
+.define metabank_scene_1402_main $3E
+  .define metabank_scene_1402_main_loadAddr $4000
+  .define metabank_scene_1402_main_size $4000
+.define metabank_scene_1402_bank7E $3F
+  .define metabank_scene_1402_bank7E_loadAddr $8000
+  .define metabank_scene_1402_bank7E_size $2000
+.define metabank_scene_1402_extra $40
+  .define metabank_scene_1402_extra_loadAddr $E800
+  .define metabank_scene_1402_extra_size $17F0
+.define metabank_scene_1402_rsrc1a $41
+  .define metabank_scene_1402_rsrc1a_loadAddr $0
+  .define metabank_scene_1402_rsrc1a_size $10000
+.define metabank_scene_1402_rsrc1b $42
+  .define metabank_scene_1402_rsrc1b_loadAddr $0
+  .define metabank_scene_1402_rsrc1b_size $10000
+.define metabank_scene_1402_rsrc1c $43
+  .define metabank_scene_1402_rsrc1c_loadAddr $0
+  .define metabank_scene_1402_rsrc1c_size $10000
+.define metabank_scene_1402_rsrc1d $44
+  .define metabank_scene_1402_rsrc1d_loadAddr $0
+  .define metabank_scene_1402_rsrc1d_size $10000
+.define metabank_scene_1402_rsrc2a $45
+  .define metabank_scene_1402_rsrc2a_loadAddr $0
+  .define metabank_scene_1402_rsrc2a_size $10000
+.define metabank_scene_1402_rsrc2b $46
+  .define metabank_scene_1402_rsrc2b_loadAddr $0
+  .define metabank_scene_1402_rsrc2b_size $10000
+.define metabank_scene_1402_rsrc2c $47
+  .define metabank_scene_1402_rsrc2c_loadAddr $0
+  .define metabank_scene_1402_rsrc2c_size $10000
+.define metabank_scene_1402_rsrc2d $48
+  .define metabank_scene_1402_rsrc2d_loadAddr $0
+  .define metabank_scene_1402_rsrc2d_size $10000
+.define metabank_scene_1502_main $49
+  .define metabank_scene_1502_main_loadAddr $4000
+  .define metabank_scene_1502_main_size $4000
+.define metabank_scene_1502_bank7E $4A
+  .define metabank_scene_1502_bank7E_loadAddr $8000
+  .define metabank_scene_1502_bank7E_size $2000
+.define metabank_scene_1502_extra $4B
+  .define metabank_scene_1502_extra_loadAddr $E800
+  .define metabank_scene_1502_extra_size $17F0
+.define metabank_scene_1502_rsrc1a $4C
+  .define metabank_scene_1502_rsrc1a_loadAddr $0
+  .define metabank_scene_1502_rsrc1a_size $10000
+.define metabank_scene_1502_rsrc1b $4D
+  .define metabank_scene_1502_rsrc1b_loadAddr $0
+  .define metabank_scene_1502_rsrc1b_size $10000
+.define metabank_scene_1502_rsrc1c $4E
+  .define metabank_scene_1502_rsrc1c_loadAddr $0
+  .define metabank_scene_1502_rsrc1c_size $10000
+.define metabank_scene_1502_rsrc1d $4F
+  .define metabank_scene_1502_rsrc1d_loadAddr $0
+  .define metabank_scene_1502_rsrc1d_size $10000
+.define metabank_scene_1702_main $50
+  .define metabank_scene_1702_main_loadAddr $4000
+  .define metabank_scene_1702_main_size $4000
+.define metabank_scene_1702_bank7E $51
+  .define metabank_scene_1702_bank7E_loadAddr $8000
+  .define metabank_scene_1702_bank7E_size $2000
+.define metabank_scene_1702_extra $52
+  .define metabank_scene_1702_extra_loadAddr $E800
+  .define metabank_scene_1702_extra_size $17F0
+.define metabank_scene_1702_rsrc1a $53
+  .define metabank_scene_1702_rsrc1a_loadAddr $0
+  .define metabank_scene_1702_rsrc1a_size $10000
+.define metabank_scene_1702_rsrc1b $54
+  .define metabank_scene_1702_rsrc1b_loadAddr $0
+  .define metabank_scene_1702_rsrc1b_size $10000
+.define metabank_scene_1702_rsrc1c $55
+  .define metabank_scene_1702_rsrc1c_loadAddr $0
+  .define metabank_scene_1702_rsrc1c_size $10000
+.define metabank_scene_1702_rsrc1d $56
+  .define metabank_scene_1702_rsrc1d_loadAddr $0
+  .define metabank_scene_1702_rsrc1d_size $10000
+.define metabank_scene_1702_rsrc2a $57
+  .define metabank_scene_1702_rsrc2a_loadAddr $0
+  .define metabank_scene_1702_rsrc2a_size $10000
+.define metabank_scene_1702_rsrc2b $58
+  .define metabank_scene_1702_rsrc2b_loadAddr $0
+  .define metabank_scene_1702_rsrc2b_size $10000
+.define metabank_scene_1702_rsrc2c $59
+  .define metabank_scene_1702_rsrc2c_loadAddr $0
+  .define metabank_scene_1702_rsrc2c_size $10000
+.define metabank_scene_1702_rsrc2d $5A
+  .define metabank_scene_1702_rsrc2d_loadAddr $0
+  .define metabank_scene_1702_rsrc2d_size $10000
+.define metabank_scene_1882_main $5B
+  .define metabank_scene_1882_main_loadAddr $4000
+  .define metabank_scene_1882_main_size $4000
+.define metabank_scene_1882_bank7E $5C
+  .define metabank_scene_1882_bank7E_loadAddr $8000
+  .define metabank_scene_1882_bank7E_size $2000
+.define metabank_scene_1882_extra $5D
+  .define metabank_scene_1882_extra_loadAddr $E800
+  .define metabank_scene_1882_extra_size $17F0
+.define metabank_scene_1882_rsrc1a $5E
+  .define metabank_scene_1882_rsrc1a_loadAddr $0
+  .define metabank_scene_1882_rsrc1a_size $10000
+.define metabank_scene_1882_rsrc1b $5F
+  .define metabank_scene_1882_rsrc1b_loadAddr $0
+  .define metabank_scene_1882_rsrc1b_size $10000
+.define metabank_scene_1882_rsrc1c $60
+  .define metabank_scene_1882_rsrc1c_loadAddr $0
+  .define metabank_scene_1882_rsrc1c_size $10000
+.define metabank_scene_1882_rsrc1d $61
+  .define metabank_scene_1882_rsrc1d_loadAddr $0
+  .define metabank_scene_1882_rsrc1d_size $10000
+.define metabank_scene_1882_rsrc2a $62
+  .define metabank_scene_1882_rsrc2a_loadAddr $0
+  .define metabank_scene_1882_rsrc2a_size $10000
+.define metabank_scene_1882_rsrc2b $63
+  .define metabank_scene_1882_rsrc2b_loadAddr $0
+  .define metabank_scene_1882_rsrc2b_size $10000
+.define metabank_scene_1882_rsrc2c $64
+  .define metabank_scene_1882_rsrc2c_loadAddr $0
+  .define metabank_scene_1882_rsrc2c_size $10000
+.define metabank_scene_1882_rsrc2d $65
+  .define metabank_scene_1882_rsrc2d_loadAddr $0
+  .define metabank_scene_1882_rsrc2d_size $10000
+.define metabank_scene_1882_rsrc3a $66
+  .define metabank_scene_1882_rsrc3a_loadAddr $0
+  .define metabank_scene_1882_rsrc3a_size $10000
+.define metabank_scene_1882_rsrc3b $67
+  .define metabank_scene_1882_rsrc3b_loadAddr $0
+  .define metabank_scene_1882_rsrc3b_size $10000
+.define metabank_scene_1882_rsrc3c $68
+  .define metabank_scene_1882_rsrc3c_loadAddr $0
+  .define metabank_scene_1882_rsrc3c_size $10000
+.define metabank_scene_1882_rsrc3d $69
+  .define metabank_scene_1882_rsrc3d_loadAddr $0
+  .define metabank_scene_1882_rsrc3d_size $10000
+.define metabank_scene_1A02_main $6A
+  .define metabank_scene_1A02_main_loadAddr $4000
+  .define metabank_scene_1A02_main_size $4000
+.define metabank_scene_1A02_bank7E $6B
+  .define metabank_scene_1A02_bank7E_loadAddr $8000
+  .define metabank_scene_1A02_bank7E_size $2000
+.define metabank_scene_1A02_extra $6C
+  .define metabank_scene_1A02_extra_loadAddr $E800
+  .define metabank_scene_1A02_extra_size $17F0
+.define metabank_scene_1A02_rsrc1a $6D
+  .define metabank_scene_1A02_rsrc1a_loadAddr $0
+  .define metabank_scene_1A02_rsrc1a_size $10000
+.define metabank_scene_1A02_rsrc1b $6E
+  .define metabank_scene_1A02_rsrc1b_loadAddr $0
+  .define metabank_scene_1A02_rsrc1b_size $10000
+.define metabank_scene_1A02_rsrc1c $6F
+  .define metabank_scene_1A02_rsrc1c_loadAddr $0
+  .define metabank_scene_1A02_rsrc1c_size $10000
+.define metabank_scene_1A02_rsrc1d $70
+  .define metabank_scene_1A02_rsrc1d_loadAddr $0
+  .define metabank_scene_1A02_rsrc1d_size $10000
+.define metabank_scene_1A02_rsrc2a $71
+  .define metabank_scene_1A02_rsrc2a_loadAddr $0
+  .define metabank_scene_1A02_rsrc2a_size $10000
+.define metabank_scene_1A02_rsrc2b $72
+  .define metabank_scene_1A02_rsrc2b_loadAddr $0
+  .define metabank_scene_1A02_rsrc2b_size $10000
+.define metabank_scene_1A02_rsrc2c $73
+  .define metabank_scene_1A02_rsrc2c_loadAddr $0
+  .define metabank_scene_1A02_rsrc2c_size $10000
+.define metabank_scene_1A02_rsrc2d $74
+  .define metabank_scene_1A02_rsrc2d_loadAddr $0
+  .define metabank_scene_1A02_rsrc2d_size $10000
+.define metabank_scene_1B82_main $75
+  .define metabank_scene_1B82_main_loadAddr $4000
+  .define metabank_scene_1B82_main_size $4000
+.define metabank_scene_1B82_bank7E $76
+  .define metabank_scene_1B82_bank7E_loadAddr $8000
+  .define metabank_scene_1B82_bank7E_size $2000
+.define metabank_scene_1B82_extra $77
+  .define metabank_scene_1B82_extra_loadAddr $E800
+  .define metabank_scene_1B82_extra_size $17F0
+.define metabank_scene_1B82_rsrc1a $78
+  .define metabank_scene_1B82_rsrc1a_loadAddr $0
+  .define metabank_scene_1B82_rsrc1a_size $10000
+.define metabank_scene_1B82_rsrc1b $79
+  .define metabank_scene_1B82_rsrc1b_loadAddr $0
+  .define metabank_scene_1B82_rsrc1b_size $10000
+.define metabank_scene_1B82_rsrc1c $7A
+  .define metabank_scene_1B82_rsrc1c_loadAddr $0
+  .define metabank_scene_1B82_rsrc1c_size $10000
+.define metabank_scene_1B82_rsrc1d $7B
+  .define metabank_scene_1B82_rsrc1d_loadAddr $0
+  .define metabank_scene_1B82_rsrc1d_size $10000
+.define metabank_scene_1B82_rsrc2a $7C
+  .define metabank_scene_1B82_rsrc2a_loadAddr $0
+  .define metabank_scene_1B82_rsrc2a_size $10000
+.define metabank_scene_1B82_rsrc2b $7D
+  .define metabank_scene_1B82_rsrc2b_loadAddr $0
+  .define metabank_scene_1B82_rsrc2b_size $10000
+.define metabank_scene_1B82_rsrc2c $7E
+  .define metabank_scene_1B82_rsrc2c_loadAddr $0
+  .define metabank_scene_1B82_rsrc2c_size $10000
+.define metabank_scene_1B82_rsrc2d $7F
+  .define metabank_scene_1B82_rsrc2d_loadAddr $0
+  .define metabank_scene_1B82_rsrc2d_size $10000
+.define metabank_scene_1B82_rsrc3a $80
+  .define metabank_scene_1B82_rsrc3a_loadAddr $0
+  .define metabank_scene_1B82_rsrc3a_size $10000
+.define metabank_scene_1B82_rsrc3b $81
+  .define metabank_scene_1B82_rsrc3b_loadAddr $0
+  .define metabank_scene_1B82_rsrc3b_size $10000
+.define metabank_scene_1B82_rsrc3c $82
+  .define metabank_scene_1B82_rsrc3c_loadAddr $0
+  .define metabank_scene_1B82_rsrc3c_size $10000
+.define metabank_scene_1B82_rsrc3d $83
+  .define metabank_scene_1B82_rsrc3d_loadAddr $0
+  .define metabank_scene_1B82_rsrc3d_size $10000
+.define metabank_scene_1D02_main $84
+  .define metabank_scene_1D02_main_loadAddr $4000
+  .define metabank_scene_1D02_main_size $4000
+.define metabank_scene_1D02_bank7E $85
+  .define metabank_scene_1D02_bank7E_loadAddr $8000
+  .define metabank_scene_1D02_bank7E_size $2000
+.define metabank_scene_1D02_extra $86
+  .define metabank_scene_1D02_extra_loadAddr $E800
+  .define metabank_scene_1D02_extra_size $17F0
+.define metabank_scene_1D02_rsrc1a $87
+  .define metabank_scene_1D02_rsrc1a_loadAddr $0
+  .define metabank_scene_1D02_rsrc1a_size $10000
+.define metabank_scene_1D02_rsrc1b $88
+  .define metabank_scene_1D02_rsrc1b_loadAddr $0
+  .define metabank_scene_1D02_rsrc1b_size $10000
+.define metabank_scene_1D02_rsrc1c $89
+  .define metabank_scene_1D02_rsrc1c_loadAddr $0
+  .define metabank_scene_1D02_rsrc1c_size $10000
+.define metabank_scene_1D02_rsrc1d $8A
+  .define metabank_scene_1D02_rsrc1d_loadAddr $0
+  .define metabank_scene_1D02_rsrc1d_size $10000
+.define metabank_scene_1F82_main $8B
+  .define metabank_scene_1F82_main_loadAddr $4000
+  .define metabank_scene_1F82_main_size $4000
+.define metabank_scene_1F82_bank7E $8C
+  .define metabank_scene_1F82_bank7E_loadAddr $8000
+  .define metabank_scene_1F82_bank7E_size $2000
+.define metabank_scene_1F82_extra $8D
+  .define metabank_scene_1F82_extra_loadAddr $E800
+  .define metabank_scene_1F82_extra_size $17F0
+.define metabank_scene_2002_main $8E
+  .define metabank_scene_2002_main_loadAddr $4000
+  .define metabank_scene_2002_main_size $4000
+.define metabank_scene_2002_bank7E $8F
+  .define metabank_scene_2002_bank7E_loadAddr $8000
+  .define metabank_scene_2002_bank7E_size $2000
+.define metabank_scene_2002_extra $90
+  .define metabank_scene_2002_extra_loadAddr $E800
+  .define metabank_scene_2002_extra_size $17F0
+.define metabank_scene_2082_main $91
+  .define metabank_scene_2082_main_loadAddr $4000
+  .define metabank_scene_2082_main_size $4000
+.define metabank_scene_2082_bank7E $92
+  .define metabank_scene_2082_bank7E_loadAddr $8000
+  .define metabank_scene_2082_bank7E_size $2000
+.define metabank_scene_2082_extra $93
+  .define metabank_scene_2082_extra_loadAddr $E800
+  .define metabank_scene_2082_extra_size $17F0
+.define metabank_scene_2082_rsrc1a $94
+  .define metabank_scene_2082_rsrc1a_loadAddr $0
+  .define metabank_scene_2082_rsrc1a_size $10000
+.define metabank_scene_2082_rsrc1b $95
+  .define metabank_scene_2082_rsrc1b_loadAddr $0
+  .define metabank_scene_2082_rsrc1b_size $10000
+.define metabank_scene_2082_rsrc1c $96
+  .define metabank_scene_2082_rsrc1c_loadAddr $0
+  .define metabank_scene_2082_rsrc1c_size $10000
+.define metabank_scene_2082_rsrc1d $97
+  .define metabank_scene_2082_rsrc1d_loadAddr $0
+  .define metabank_scene_2082_rsrc1d_size $10000
+.define metabank_scene_2082_rsrc2a $98
+  .define metabank_scene_2082_rsrc2a_loadAddr $0
+  .define metabank_scene_2082_rsrc2a_size $10000
+.define metabank_scene_2082_rsrc2b $99
+  .define metabank_scene_2082_rsrc2b_loadAddr $0
+  .define metabank_scene_2082_rsrc2b_size $10000
+.define metabank_scene_2082_rsrc2c $9A
+  .define metabank_scene_2082_rsrc2c_loadAddr $0
+  .define metabank_scene_2082_rsrc2c_size $10000
+.define metabank_scene_2082_rsrc2d $9B
+  .define metabank_scene_2082_rsrc2d_loadAddr $0
+  .define metabank_scene_2082_rsrc2d_size $10000
+.define metabank_scene_2202_main $9C
+  .define metabank_scene_2202_main_loadAddr $4000
+  .define metabank_scene_2202_main_size $4000
+.define metabank_scene_2202_bank7E $9D
+  .define metabank_scene_2202_bank7E_loadAddr $8000
+  .define metabank_scene_2202_bank7E_size $2000
+.define metabank_scene_2202_extra $9E
+  .define metabank_scene_2202_extra_loadAddr $E800
+  .define metabank_scene_2202_extra_size $17F0
+.define metabank_scene_2202_rsrc0a $9F
+  .define metabank_scene_2202_rsrc0a_loadAddr $0
+  .define metabank_scene_2202_rsrc0a_size $10000
+.define metabank_scene_2202_rsrc0b $A0
+  .define metabank_scene_2202_rsrc0b_loadAddr $0
+  .define metabank_scene_2202_rsrc0b_size $10000
+.define metabank_scene_2202_rsrc0c $A1
+  .define metabank_scene_2202_rsrc0c_loadAddr $0
+  .define metabank_scene_2202_rsrc0c_size $8000
+.define metabank_scene_2202_rsrc1a $A2
+  .define metabank_scene_2202_rsrc1a_loadAddr $0
+  .define metabank_scene_2202_rsrc1a_size $10000
+.define metabank_scene_2202_rsrc1b $A3
+  .define metabank_scene_2202_rsrc1b_loadAddr $0
+  .define metabank_scene_2202_rsrc1b_size $10000
+.define metabank_scene_2202_rsrc1c $A4
+  .define metabank_scene_2202_rsrc1c_loadAddr $0
+  .define metabank_scene_2202_rsrc1c_size $10000
+.define metabank_scene_2202_rsrc1d $A5
+  .define metabank_scene_2202_rsrc1d_loadAddr $0
+  .define metabank_scene_2202_rsrc1d_size $10000
+.define metabank_scene_2202_rsrc2a $A6
+  .define metabank_scene_2202_rsrc2a_loadAddr $0
+  .define metabank_scene_2202_rsrc2a_size $10000
+.define metabank_scene_2202_rsrc2b $A7
+  .define metabank_scene_2202_rsrc2b_loadAddr $0
+  .define metabank_scene_2202_rsrc2b_size $10000
+.define metabank_scene_2202_rsrc2c $A8
+  .define metabank_scene_2202_rsrc2c_loadAddr $0
+  .define metabank_scene_2202_rsrc2c_size $10000
+.define metabank_scene_2202_rsrc2d $A9
+  .define metabank_scene_2202_rsrc2d_loadAddr $0
+  .define metabank_scene_2202_rsrc2d_size $10000
+.define metabank_scene_2382_main $AA
+  .define metabank_scene_2382_main_loadAddr $4000
+  .define metabank_scene_2382_main_size $4000
+.define metabank_scene_2382_bank7E $AB
+  .define metabank_scene_2382_bank7E_loadAddr $8000
+  .define metabank_scene_2382_bank7E_size $2000
+.define metabank_scene_2382_extra $AC
+  .define metabank_scene_2382_extra_loadAddr $E800
+  .define metabank_scene_2382_extra_size $17F0
+.define metabank_scene_2382_rsrc0a $AD
+  .define metabank_scene_2382_rsrc0a_loadAddr $0
+  .define metabank_scene_2382_rsrc0a_size $10000
+.define metabank_scene_2382_rsrc0b $AE
+  .define metabank_scene_2382_rsrc0b_loadAddr $0
+  .define metabank_scene_2382_rsrc0b_size $8000
+.define metabank_scene_2382_rsrc1a $AF
+  .define metabank_scene_2382_rsrc1a_loadAddr $0
+  .define metabank_scene_2382_rsrc1a_size $10000
+.define metabank_scene_2382_rsrc1b $B0
+  .define metabank_scene_2382_rsrc1b_loadAddr $0
+  .define metabank_scene_2382_rsrc1b_size $10000
+.define metabank_scene_2382_rsrc1c $B1
+  .define metabank_scene_2382_rsrc1c_loadAddr $0
+  .define metabank_scene_2382_rsrc1c_size $10000
+.define metabank_scene_2382_rsrc1d $B2
+  .define metabank_scene_2382_rsrc1d_loadAddr $0
+  .define metabank_scene_2382_rsrc1d_size $10000
+.define metabank_scene_2482_main $B3
+  .define metabank_scene_2482_main_loadAddr $4000
+  .define metabank_scene_2482_main_size $4000
+.define metabank_scene_2482_bank7E $B4
+  .define metabank_scene_2482_bank7E_loadAddr $8000
+  .define metabank_scene_2482_bank7E_size $2000
+.define metabank_scene_2482_extra $B5
+  .define metabank_scene_2482_extra_loadAddr $E800
+  .define metabank_scene_2482_extra_size $17F0
+.define metabank_scene_2502_main $B6
+  .define metabank_scene_2502_main_loadAddr $4000
+  .define metabank_scene_2502_main_size $4000
+.define metabank_scene_2502_bank7E $B7
+  .define metabank_scene_2502_bank7E_loadAddr $8000
+  .define metabank_scene_2502_bank7E_size $2000
+.define metabank_scene_2502_extra $B8
+  .define metabank_scene_2502_extra_loadAddr $E800
+  .define metabank_scene_2502_extra_size $17F0
+.define metabank_map02_script $B9
+  .define metabank_map02_script_loadAddr $0
+  .define metabank_map02_script_size $0
+.define metabank_map03_script $BA
+  .define metabank_map03_script_loadAddr $0
+  .define metabank_map03_script_size $0
+.define metabank_map04_script $BB
+  .define metabank_map04_script_loadAddr $0
+  .define metabank_map04_script_size $0
+.define metabank_map05_script $BC
+  .define metabank_map05_script_loadAddr $0
+  .define metabank_map05_script_size $0
+.define metabank_map06_script $BD
+  .define metabank_map06_script_loadAddr $0
+  .define metabank_map06_script_size $0
+.define metabank_map07_script $BE
+  .define metabank_map07_script_loadAddr $0
+  .define metabank_map07_script_size $0
+.define metabank_map08_script $BF
+  .define metabank_map08_script_loadAddr $0
+  .define metabank_map08_script_size $0
+.define metabank_map09_script $C0
+  .define metabank_map09_script_loadAddr $0
+  .define metabank_map09_script_size $0
+.define metabank_map0A_script $C1
+  .define metabank_map0A_script_loadAddr $0
+  .define metabank_map0A_script_size $0
+.define metabank_map0B_script $C2
+  .define metabank_map0B_script_loadAddr $0
+  .define metabank_map0B_script_size $0
+.define metabank_map0C_script $C3
+  .define metabank_map0C_script_loadAddr $0
+  .define metabank_map0C_script_size $0
+.define metabank_map0D_script $C4
+  .define metabank_map0D_script_loadAddr $0
+  .define metabank_map0D_script_size $0
+.define metabank_map0E_script $C5
+  .define metabank_map0E_script_loadAddr $0
+  .define metabank_map0E_script_size $0
+.define metabank_map0F_script $C6
+  .define metabank_map0F_script_loadAddr $0
+  .define metabank_map0F_script_size $0
+.define metabank_map10_script $C7
+  .define metabank_map10_script_loadAddr $0
+  .define metabank_map10_script_size $0
+.define metabank_map11_script $C8
+  .define metabank_map11_script_loadAddr $0
+  .define metabank_map11_script_size $0
+.define metabank_map12_script $C9
+  .define metabank_map12_script_loadAddr $0
+  .define metabank_map12_script_size $0
+.define metabank_map13_script $CA
+  .define metabank_map13_script_loadAddr $0
+  .define metabank_map13_script_size $0
+.define metabank_map14_script $CB
+  .define metabank_map14_script_loadAddr $0
+  .define metabank_map14_script_size $0
+.define metabank_map15_script $CC
+  .define metabank_map15_script_loadAddr $0
+  .define metabank_map15_script_size $0
+.define metabank_map16_script $CD
+  .define metabank_map16_script_loadAddr $0
+  .define metabank_map16_script_size $0
+.define metabank_map17_script $CE
+  .define metabank_map17_script_loadAddr $0
+  .define metabank_map17_script_size $0
+.define metabank_map18_script $CF
+  .define metabank_map18_script_loadAddr $0
+  .define metabank_map18_script_size $0
+.define metabank_map19_script $D0
+  .define metabank_map19_script_loadAddr $0
+  .define metabank_map19_script_size $0
+.define metabank_map1A_script $D1
+  .define metabank_map1A_script_loadAddr $0
+  .define metabank_map1A_script_size $0
+.define metabank_map1B_script $D2
+  .define metabank_map1B_script_loadAddr $0
+  .define metabank_map1B_script_size $0
+.define metabank_map1C_script $D3
+  .define metabank_map1C_script_loadAddr $0
+  .define metabank_map1C_script_size $0
+.define metabank_map1D_script $D4
+  .define metabank_map1D_script_loadAddr $0
+  .define metabank_map1D_script_size $0
+.define metabank_map50_script $D5
+  .define metabank_map50_script_loadAddr $0
+  .define metabank_map50_script_size $0
+.define metabank_map51_script $D6
+  .define metabank_map51_script_loadAddr $0
+  .define metabank_map51_script_size $0
+.define metabank_map52_script $D7
+  .define metabank_map52_script_loadAddr $0
+  .define metabank_map52_script_size $0
+.define metabank_map53_script $D8
+  .define metabank_map53_script_loadAddr $0
+  .define metabank_map53_script_size $0
+
+.define numMetabanks $D9

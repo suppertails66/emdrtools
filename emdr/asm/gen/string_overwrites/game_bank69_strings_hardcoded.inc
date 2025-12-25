@@ -1,0 +1,17 @@
+  rewriteStringPtr metabank_game_bank69,$67F8,game_bank69_0x2810
+  rewriteStringPtr metabank_game_bank69,$680D,game_bank69_0x282A
+  rewriteStringPtr metabank_game_bank69,$743D,game_bank69_0x3446
+  rewriteStringPtr metabank_game_bank69,$747D,game_bank69_0x349D
+  rewriteStringPtr metabank_game_bank69,$7465,game_bank69_0x349E
+  rewriteStringPtr metabank_game_bank69,$7471,game_bank69_0x34A1
+  rewriteStringPtr metabank_game_bank69,$7489,game_bank69_0x34A1
+  rewriteStringPtr metabank_game_bank69,$72F0,game_bank69_0x34A4
+  rewriteStringPtr metabank_game_bank69,$7457,game_bank69_0x351B
+  rewriteStringPtr metabank_game_bank69,$745E,game_bank69_0x3520
+  rewriteStringPtr metabank_game_bank69,$7CAE,game_bank69_0x3E29
+  rewriteStringPtr metabank_game_bank69,$7DEA,game_bank69_0x3E29
+  rewriteStringPtr metabank_game_bank69,$7D1C,game_bank69_0x3E2B
+  rewriteStringPtr metabank_game_bank69,$7E18,game_bank69_0x3E2B
+  rewriteStringPtr metabank_game_bank69,$7CB9,game_bank69_0x3E2D
+  rewriteStringPtr metabank_game_bank69,$7D22,game_bank69_0x3E30
+  rewriteStringPtr metabank_game_bank69,$7E1E,game_bank69_0x3E30

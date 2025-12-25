@@ -1,0 +1,16 @@
+  overwriteMapDynamicBox activeMapScriptMetabank,$32D2
+  overwriteMapDynamicBox activeMapScriptMetabank,$367D
+  overwriteMapDynamicBox activeMapScriptMetabank,$36C4
+  overwriteMapDynamicBox activeMapScriptMetabank,$3AB4
+  overwriteMapDynamicBox activeMapScriptMetabank,$4131
+  overwriteMapDynamicBox activeMapScriptMetabank,$426D
+  overwriteMapDynamicBox activeMapScriptMetabank,$4312
+  overwriteMapDynamicBox activeMapScriptMetabank,$435D
+  overwriteMapDynamicBox activeMapScriptMetabank,$4706
+  overwriteMapDynamicBox activeMapScriptMetabank,$4AED
+  overwriteMapDynamicBox activeMapScriptMetabank,$4B0E
+  overwriteMapDynamicBox activeMapScriptMetabank,$4D07
+  overwriteMapDynamicBox activeMapScriptMetabank,$4DE2
+  overwriteMapDynamicBox activeMapScriptMetabank,$5160
+  overwriteMapDynamicBox activeMapScriptMetabank,$55A5
+  overwriteMapDynamicBox activeMapScriptMetabank,$567B

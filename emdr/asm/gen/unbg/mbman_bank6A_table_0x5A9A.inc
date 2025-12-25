@@ -1,0 +1,10 @@
+  unbackgroundMetabank "mbman_bank6A",$7A9A,$7AA0
+  unbackgroundMetabank "mbman_bank6A",$7AA1,$7AA7
+  unbackgroundMetabank "mbman_bank6A",$7AA8,$7AAE
+  unbackgroundMetabank "mbman_bank6A",$7AAF,$7AB2
+  unbackgroundMetabank "mbman_bank6A",$7AB3,$7AB6
+  unbackgroundMetabank "mbman_bank6A",$7AB7,$7AC0
+  unbackgroundMetabank "mbman_bank6A",$7AC1,$7ACA
+  unbackgroundMetabank "mbman_bank6A",$7ACB,$7AD5
+  unbackgroundMetabank "mbman_bank6A",$7AD6,$7AE0
+  unbackgroundMetabank "mbman_bank6A",$7AE1,$7AE7

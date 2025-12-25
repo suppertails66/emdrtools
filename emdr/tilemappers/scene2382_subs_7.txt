@@ -1,0 +1,23 @@
+#******************************************************************************
+# scene2382_subs tilemap generator
+#******************************************************************************
+
+[Properties]
+palette=out/rsrc_raw/pal/scene2382_subs.pal
+#freepalettes=
+dest=out/grp/scene2382_subs_7.bin
+#paldest=out/rsrc_raw/pal/scene2382_subs.pal
+loadAddr=0x80
+#minTiles=0x185
+maxTiles=0x80
+#blacklist=360-363
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/scene_2382_7.png
+dest=out/maps/scene2382_subs_7.bin
+#transparency=0
+

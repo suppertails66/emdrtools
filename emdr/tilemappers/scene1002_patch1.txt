@@ -1,0 +1,23 @@
+#******************************************************************************
+# scene1002_patch1 tilemap generator
+#******************************************************************************
+
+[Properties]
+palette=out/rsrc_raw/pal/scene1002_patch1_base.pal
+freepalettes=8/1-15
+dest=out/grp/scene1002_patch1.bin
+paldest=out/rsrc_raw/pal/scene1002_patch1_generated.pal
+loadAddr=0x520
+#minTiles=0x185
+maxTiles=0x100
+#blacklist=360-363
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/scene1002_patch1.png
+dest=out/maps/scene1002_patch1.bin
+#transparency=0
+

@@ -1,0 +1,13 @@
+  unbackgroundMetabank "game_bank69",$6810,$6829
+  unbackgroundMetabank "game_bank69",$682A,$6843
+  unbackgroundMetabank "game_bank69",$7446,$7450
+  unbackgroundMetabank "game_bank69",$749D,$74A0
+  unbackgroundMetabank "game_bank69",$749E,$74A0
+  unbackgroundMetabank "game_bank69",$74A1,$74A3
+  unbackgroundMetabank "game_bank69",$74A4,$750E
+  unbackgroundMetabank "game_bank69",$751B,$751F
+  unbackgroundMetabank "game_bank69",$7520,$7524
+  unbackgroundMetabank "game_bank69",$7E29,$7E2A
+  unbackgroundMetabank "game_bank69",$7E2B,$7E2C
+  unbackgroundMetabank "game_bank69",$7E2D,$7E2F
+  unbackgroundMetabank "game_bank69",$7E30,$7E31
