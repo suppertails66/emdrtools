@@ -1,0 +1,93 @@
+********************************************************************************
+*                   Emerald Dragon (PC-Engine Super CD-ROM²)
+*
+*                     English Translation Patch Materials                      *
+********************************************************************************
+
+This package contains the source materials (code/art/script) for Stargood
+Translations' English translation project for the PC-Engine Super CD-ROM² game
+Emerald Dragon.
+
+                    ****************************************
+                    *          Build Instructions          *
+                    ****************************************
+
+The build system is only set up for Unix-like systems, though none of the
+code is fundamentally dependent on this and could be ported with a bit of
+effort. You'll need GCC, libpng, and ImageMagick (the "convert" utility), as
+well as any dependencies of wla-dx.
+
+You'll first need a disc image of Revision 1 of Emerald Dragon. It should match
+the following specifications:
+
+  Redump name: Emerald Dragon
+  CRC32:       cf0ca987
+  MD5:         cbe62de2bc2b7c380a6b6370dfca84ca
+  SHA-1:       4650050fcadd759c51c00a37c0ff2bdd58ed6789
+
+IMPORTANT: Make sure you use Revision 1, not the original release of the
+game. Revision 1 is a later, bugfixed version. You can tell them apart by
+playing the slot machine minigame with 100-199 Pulse: in the original game,
+this will cause your money to underflow, but in the revised version you'll be
+correctly kicked out of the minigame after playing once. This translation is
+designed to use Revision 1, and is most likely incompatible with the original
+release.
+
+The disc image must be in ISO+WAV+CUE format. If you need to convert from a
+different format, try using bchunk.
+
+Once you have an ISO+WAV+CUE image, rename the files such that every track is
+named as "emdr_01.wav", "emdr_02.iso", and so on up through "emdr_31.wav". Copy
+these files into the "emdr" directory. Then:
+
+$ cd emdr
+$ ./dump_rsrc.sh
+$ ./build.sh
+
+NOTE: Please notice the extra step of running dump_rsrc.sh! This extracts the
+map data and code modules from the ISO and sets them up for use during the build
+process. build.sh won't work without running it first.
+
+build.sh should then build all the necessary tools and output the translated ISO
+for track 2 as "emdr_02_build.iso". Use the provided "emdr_iso_build.cue" CUE
+sheet to run the built disc.
+
+If you want to modify the project, check build.sh to see where the resources
+that get inserted into the game are coming from.
+
+Other things to note:
+
+  - The first time the translation is built, it will perform a rather
+  lengthy analysis to generate a text compression dictionary that's
+  specifically optimized for the translated script. To avoid having to
+  repeat this, the generated dictionary is cached and reused on subsequent
+  runs of build.sh. If you modify the script, you'll want to delete the files
+  "out/script/script_dictionary.bin" and "out/script/script_dictionary_2b.bin";
+  the dictionary will then be regenerated with your changes taken into account,
+  resulting in better compression.
+
+  - Translated game text is taken from the file
+  "emdr/script/en/script.csv". This file is just an output from the online
+  editing system used to create the translation, so it lacks any kind of
+  formatting and isn't terribly convenient to work with. If you want to edit the
+  script, you should convert "script/en/script_deduplicated.csv" (which contains
+  all the same data as the regular script.csv, but with duplicate text stored
+  using cell aliases) to your preferred high-level spreadsheet format and apply
+  whatever formatting you wish to make it look prettier. You can also delete
+  the column containing JSON-formatted data, as this is only used by the online
+  editor and isn't part of the local build process.
+
+                    ****************************************
+                    *              Licensing               *
+                    ****************************************
+
+See COPYING. Basically, everything by me (Supper) is GPLv3, and everything else
+is under the terms of whoever wrote it.
+
+                    ****************************************
+                    *               Credits                *
+                    ****************************************
+
+                                Supper -- Hacking & Translation
+                                cccmar -- Editing & Testing
+                           Oddoai-sama -- Testing
