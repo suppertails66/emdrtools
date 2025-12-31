@@ -3254,7 +3254,7 @@
 .define map_04_table_05_000C_staticHeight 2
 .define map_04_table_05_000D_staticWidth 175
 .define map_04_table_05_000D_staticHeight 2
-.define map_04_table_05_000E_staticWidth 213
+.define map_04_table_05_000E_staticWidth 331
 .define map_04_table_05_000E_staticHeight 2
 .define map_04_table_05_000F_staticWidth 83
 .define map_04_table_05_000F_staticHeight 3

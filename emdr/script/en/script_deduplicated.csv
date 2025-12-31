@@ -6654,7 +6654,7 @@ string,map-04-table-05-000D_0,=T(C1765),,"それで、[green]カルシュワル[
 //=====",,,,,,
 string,map-04-table-05-000E_0,=T(C2223),,"[green]カルシュワル[/c]殿のことです\n
 大丈夫だとは\n
-思いますが‥‥。","[green]Karshvar[/c]? I think he oughta be fine, but...",,"=IF(F2237=I2237, ""UNTRANSLATED"", """")",,,"{""book"":""maps"",""canon_fail_on_y_overflow"":0,""canon_font"":""std_prep"",""canon_height"":-1,""canon_width"":224,""chapter"":""map_04"",""extra_params"":{""stringProperties"":[]},""page"":""map_04_table_05"",""pre_comments"":[{""content"":""String start: map-04-table-05-000E"",""type"":""small""}],""prefixIsDupeOf"":""map-04-table-05-0007_0"",""contentIsDupeOf"":"""",""suffixIsDupeOf"":""""}"
+思いますが‥‥。","It's [green]Karshvar[/c] we're talkin' about. I think he oughta be fine, but...",,"=IF(F2237=I2237, ""UNTRANSLATED"", """")",,,"{""book"":""maps"",""canon_fail_on_y_overflow"":0,""canon_font"":""std_prep"",""canon_height"":-1,""canon_width"":224,""chapter"":""map_04"",""extra_params"":{""stringProperties"":[]},""page"":""map_04_table_05"",""pre_comments"":[{""content"":""String start: map-04-table-05-000E"",""type"":""small""}],""prefixIsDupeOf"":""map-04-table-05-0007_0"",""contentIsDupeOf"":"""",""suffixIsDupeOf"":""""}"
 ,,,,"//=====
 // String start: map-04-table-05-000F
 //=====",,,,,,
